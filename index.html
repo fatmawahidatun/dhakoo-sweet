@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhakoos’s Sweet — Chunky Gooey Cookies &amp; Fresh Drinks</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              pink: '#F6C8D8',
+              pinkLight: '#FBE3EC',
+              blush: '#FDF6F8',
+              choco: '#3D1D14',
+              chocoSoft: '#5A3226',
+              oat: '#F7EFE6',
+              oatDark: '#EDE0D1',
+              caramel: '#C87D42',
+              matcha: '#4F7732'
+            }
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(61, 29, 20, 0.12)',
+            card: '0 16px 40px -12px rgba(61, 29, 20, 0.16)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FDF6F8;
+      color: #3D1D14;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes cookieDrop {
+      0% { opacity: 1; transform: scale(0.78) rotate(-10deg); }
+      70% { opacity: 1; transform: scale(1.04) rotate(2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    .animate-cookie-drop {
+      animation: cookieDrop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-7px) rotate(-1.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px) rotate(6deg); }
+      50% { transform: translateY(-6px) rotate(8deg); }
+    }
+    .animate-float-delayed {
+      animation: floatDelayed 5s ease-in-out 0.8s infinite;
+    }
+
+    #pageTransition {
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-pink selection:text-brand-choco">
+
+  <!-- Shared SVG Gradients for Cookie Illustrations -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <defs>
+      <radialGradient id="grad-dough-classic" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#E7B37B"/>
+        <stop offset="65%" stop-color="#C8874B"/>
+        <stop offset="100%" stop-color="#8C5226"/>
+      </radialGradient>
+      <radialGradient id="grad-dough-rv" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#B92B3E"/>
+        <stop offset="65%" stop-color="#8F1828"/>
+        <stop offset="100%" stop-color="#5E0C17"/>
+      </radialGradient>
+      <radialGradient id="grad-dough-biscoff" cx="42%" cy="38%" r="65%">
+        <stop offset="0%" stop-color="#DFA062"/>
+        <stop offset="65%" stop-color="#BC7436"/>
+        <stop offset="100%" stop-color="#83491A"/>
+      </radialGradient>
+      <radialGradient id="grad-dough-wk" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#E6B682"/>
+        <stop offset="68%" stop-color="#C2844B"/>
+        <stop offset="100%" stop-color="#875024"/>
+      </radialGradient>
+      <radialGradient id="grad-dough-reeses" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#D7995B"/>
+        <stop offset="68%" stop-color="#B06E34"/>
+        <stop offset="100%" stop-color="#784218"/>
+      </radialGradient>
+      <radialGradient id="grad-dough-oreo" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#4A3B38"/>
+        <stop offset="65%" stop-color="#2B201E"/>
+        <stop offset="100%" stop-color="#17100F"/>
+      </radialGradient>
+      <radialGradient id="grad-dough-tm" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#E2AE76"/>
+        <stop offset="68%" stop-color="#BE7E42"/>
+        <stop offset="100%" stop-color="#844D1F"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-24 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Page Transition Overlay -->
+  <div id="pageTransition" class="fixed inset-0 z-[90] bg-brand-choco opacity-0 flex items-center justify-center">
+    <div class="w-28 h-28 rounded-full bg-brand-pink flex flex-col items-center justify-center text-brand-choco shadow-2xl border-4 border-brand-oat">
+      <span class="font-serif font-extrabold text-sm leading-tight">dhakoos’s</span>
+      <span class="font-serif italic text-xs leading-tight">sweet</span>
+    </div>
+  </div>
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-brand-choco text-brand-oat text-xs py-2 px-4 text-center font-medium">
+    <span>🍪 Freshly baked every day • Paket Box Isi 2–6 mulai 16K • </span>
+    <a href="https://wa.me/6288987259634?text=Halo%20Dhakoos%E2%80%99s%20Sweet!%20Saya%20mau%20tanya%20menu%20hari%20ini%20%F0%9F%8D%AA" target="_blank" rel="noopener noreferrer" class="underline decoration-brand-pink font-bold text-brand-pink hover:text-white transition-colors">
+      Chat WhatsApp: 0889-8725-9634
+    </a>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-brand-blush/90 backdrop-blur-md border-b border-brand-choco/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Wordmark -->
+      <a href="#top" onclick="switchMainView('store')" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-10 h-10 rounded-full bg-brand-pink border-2 border-brand-choco flex items-center justify-center shadow-sm group-hover:rotate-6 transition-transform">
+          <span class="font-serif font-extrabold text-brand-choco text-base">d’s</span>
+        </div>
+        <div>
+          <span class="font-serif font-extrabold text-lg sm:text-xl tracking-tight text-brand-choco block leading-none">dhakoos’s sweet</span>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-brand-chocoSoft block mt-0.5">cookies &amp; drinks</span>
+        </div>
+      </a>
+
+      <!-- Center Navigation -->
+      <nav id="storeNavLinks" class="hidden md:flex items-center gap-7 text-sm font-bold text-brand-chocoSoft">
+        <a href="#box-builder" class="hover:text-brand-choco transition-colors">Build Your Box</a>
+        <a href="#flavours-spotlight" class="hover:text-brand-choco transition-colors">7 Rasa Cookies</a>
+        <a href="#drinks-menu" class="hover:text-brand-choco transition-colors">Menu Minuman</a>
+        <a href="#how-it-works" class="hover:text-brand-choco transition-colors">Cara Pesan</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" onclick="toggleKitchenBoard()" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border border-brand-choco/20 bg-brand-oat hover:bg-brand-pinkLight text-brand-choco transition-all flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="kitchenToggleLabel">Kitchen Board</span>
+        </button>
+
+        <button type="button" onclick="openCartDrawer()" class="px-4 py-2.5 rounded-full bg-brand-choco text-brand-oat hover:bg-brand-chocoSoft text-xs sm:text-sm font-bold shadow-soft transition-all flex items-center gap-2">
+          <span>Keranjang</span>
+          <span id="navCartBadge" class="px-2 py-0.5 rounded-full bg-brand-pink text-brand-choco text-xs font-extrabold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN STOREFRONT VIEW                                      -->
+  <!-- ========================================================= -->
+  <main id="storefrontView">
+
+    <!-- 1. HERO SECTION -->
+    <section id="top" class="relative overflow-hidden bg-gradient-to-b from-brand-pinkLight via-brand-blush to-brand-blush pt-10 pb-16 sm:pt-16 sm:pb-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-brand-choco/15 text-xs font-extrabold text-brand-choco shadow-xs">
+            <span>✨ Freshly Baked Soft Cookies &amp; Signature Drinks</span>
+          </div>
+
+          <h1 class="font-serif font-extrabold text-4xl sm:text-6xl lg:text-[64px] text-brand-choco leading-[1.05] tracking-tight">
+            Chunky, gooey,<br />
+            <span class="italic text-brand-caramel">homemade.</span>
+          </h1>
+
+          <p class="text-sm sm:text-lg text-brand-chocoSoft max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
+            Rakit sendiri kotak <strong>soft cookies</strong> lumer favoritmu (pilih Box Isi 2, 3, 4, 5, atau 6) dan padukan dengan 8 pilihan minuman segar racikan <strong>Dhakoos’s Sweet</strong>.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+            <a href="#box-builder" class="px-7 py-4 rounded-full bg-brand-choco text-brand-oat font-bold text-sm sm:text-base shadow-card hover:bg-brand-chocoSoft hover:-translate-y-0.5 transition-all flex items-center gap-2">
+              <span>Rakit Box Sekarang</span>
+              <span class="w-6 h-6 rounded-full bg-brand-pink text-brand-choco inline-flex items-center justify-center text-xs font-extrabold">+</span>
+            </a>
+            <a href="#drinks-menu" class="px-6 py-4 rounded-full bg-white text-brand-choco border border-brand-choco/20 font-bold text-sm sm:text-base hover:bg-brand-oat transition-all">
+              Lihat Menu Minuman
+            </a>
+          </div>
+
+          <!-- Quick Deal Pills -->
+          <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs font-bold">
+            <span class="px-3.5 py-2 rounded-2xl bg-brand-choco text-brand-pink">Box Isi 2: Rp 16K</span>
+            <span class="px-3.5 py-2 rounded-2xl bg-brand-oat border border-brand-choco/15 text-brand-choco">Box Isi 4: Rp 30K</span>
+            <span class="px-3.5 py-2 rounded-2xl bg-brand-oat border border-brand-choco/15 text-brand-choco">Box Isi 6: Rp 44K</span>
+            <span class="px-3.5 py-2 rounded-2xl bg-white border border-brand-choco/15 text-brand-choco">Minuman: 12K – 19K</span>
+          </div>
+        </div>
+
+        <!-- Right Custom Gourmet Illustration Showcase -->
+        <div class="lg:col-span-5 relative flex items-center justify-center">
+          <div class="relative w-full max-w-md aspect-square flex items-center justify-center">
+            <div class="w-72 h-72 sm:w-[360px] sm:h-[360px] rounded-full bg-brand-oat border-4 border-brand-choco/10 shadow-card flex items-center justify-center relative">
+              <!-- Open Cookie Box Graphic -->
+              <div class="w-64 sm:w-72 bg-brand-pink rounded-3xl p-4 border-2 border-brand-choco shadow-xl transform -rotate-3 animate-float">
+                <div class="flex items-center justify-between mb-2.5 px-1">
+                  <span class="font-serif font-extrabold text-xs text-brand-choco">dhakoos’s box of 4</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-choco text-brand-oat">Rp 30K</span>
+                </div>
+                <div id="heroBoxPreviewGrid" class="grid grid-cols-2 gap-2.5 bg-brand-oat p-3 rounded-2xl border border-brand-choco/15">
+                </div>
+              </div>
+
+              <!-- Floating Iced Latte Cup Badge -->
+              <div class="absolute -bottom-4 -right-2 sm:-right-5 bg-white p-3 rounded-3xl border-2 border-brand-choco shadow-xl transform rotate-6 animate-float-delayed flex items-center gap-2.5">
+                <div id="heroDrinkBadge" class="w-12 h-16 shrink-0 flex items-center justify-center"></div>
+                <div class="pr-2">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-matcha block">Best Seller</span>
+                  <span class="font-serif font-bold text-xs text-brand-choco block">Matcha Seasalt</span>
+                  <span class="text-xs font-extrabold text-brand-caramel">19K</span>
+                </div>
+              </div>
+
+              <!-- Sticker Badge -->
+              <div class="absolute -top-3 -left-2 sm:-left-4 w-20 h-20 rounded-full bg-brand-choco text-brand-pink flex flex-col items-center justify-center text-center p-2 shadow-lg transform -rotate-12 border-2 border-brand-oat">
+                <span class="font-serif font-extrabold text-xs leading-none">100%</span>
+                <span class="text-[10px] font-bold leading-tight mt-0.5">gooey inside</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE COOKIE BOX BUILDER (ISI 2, 3, 4, 5, 6) -->
+    <section id="box-builder" class="py-16 sm:py-24 bg-brand-blush border-t border-brand-choco/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-caramel">Mix &amp; Match Studio</span>
+          <h2 class="font-serif font-extrabold text-3xl sm:text-5xl text-brand-choco mt-2">Build Your Cookie Box</h2>
+          <p class="text-sm sm:text-base text-brand-chocoSoft mt-3">
+            Pilih kapasitas box (<strong>Isi 2, 3, 4, 5, atau 6</strong>), klik varian cookies untuk mengisi slot kotak, atau beli satuan sesuai selera!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Sticky Visual Box Tray -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24 bg-brand-choco text-brand-oat rounded-[32px] p-6 sm:p-7 shadow-card">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs uppercase tracking-wider text-brand-pink font-bold block">Langkah 1</span>
+                <h3 class="font-serif font-bold text-xl">Pilih Ukuran Box</h3>
+              </div>
+              <span id="boxProgressText" class="px-3 py-1 rounded-full bg-brand-chocoSoft text-brand-pink text-xs font-extrabold">0 / 6 slot terisi</span>
+            </div>
+
+            <!-- Box Size Selector Buttons (2, 3, 4, 5, 6) -->
+            <div id="boxSizeSelector" class="grid grid-cols-5 gap-2 mb-5"></div>
+
+            <!-- Craft Pink Cookie Tray Container -->
+            <div class="bg-brand-pink rounded-3xl p-4 border-2 border-brand-oat/30 shadow-inner">
+              <div class="flex items-center justify-between text-brand-choco text-xs font-extrabold mb-3 px-1">
+                <span>dhakoos’s sweet • custom box</span>
+                <span>Klik cookie di slot untuk hapus</span>
+              </div>
+              <div id="boxSlotsContainer" class="bg-brand-oat p-4 rounded-2xl min-h-[210px] flex items-center justify-center"></div>
+            </div>
+
+            <!-- Total & Add Box CTA -->
+            <div class="mt-6 pt-5 border-t border-brand-oat/15 flex items-center justify-between gap-4">
+              <div>
+                <span class="text-xs text-brand-oat/70 block">Harga Paket Box</span>
+                <span id="boxTotalPriceDisplay" class="font-serif font-extrabold text-2xl text-brand-pink">Rp 44.000</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="clearBoxBtn" onclick="clearCurrentBox()" class="px-3.5 py-3 rounded-full bg-brand-chocoSoft text-brand-oat/80 hover:text-white text-xs font-bold transition-colors">
+                  Reset
+                </button>
+                <button type="button" id="addBoxToCartBtn" onclick="addCompletedBoxToCart()" class="px-5 py-3.5 rounded-full bg-brand-pink text-brand-choco font-extrabold text-xs sm:text-sm hover:bg-white transition-all shadow-lg disabled:opacity-40 disabled:cursor-not-allowed">
+                  + Masukkan Keranjang
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 7 Cookie Flavours Grid -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-chocoSoft">Langkah 2 • Pilih dari 7 Rasa Cookies</span>
+              <span class="text-xs font-bold text-brand-caramel">Satuan mulai Rp 8.500</span>
+            </div>
+            <div id="builderFlavorCards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE 7 FLAVOURS SPOTLIGHT (01/07 - 07/07) -->
+    <section id="flavours-spotlight" class="py-16 sm:py-24 bg-brand-oat border-t border-brand-choco/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-brand-caramel">Signature Lineup</span>
+            <h2 class="font-serif font-extrabold text-3xl sm:text-5xl text-brand-choco mt-1">Flavours Spotlight</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="spotlightPrevBtn" onclick="stepSpotlight(-1)" class="w-11 h-11 rounded-full bg-white border border-brand-choco/20 text-brand-choco font-bold hover:bg-brand-pink transition-colors flex items-center justify-center">←</button>
+            <button type="button" id="spotlightNextBtn" onclick="stepSpotlight(1)" class="w-11 h-11 rounded-full bg-brand-choco text-brand-oat font-bold hover:bg-brand-chocoSoft transition-colors flex items-center justify-center">→</button>
+          </div>
+        </div>
+
+        <div class="bg-brand-blush rounded-[36px] p-6 sm:p-10 border border-brand-choco/12 shadow-card">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Index & Name -->
+            <div class="lg:col-span-4 space-y-3 text-center lg:text-left">
+              <div class="inline-flex items-baseline gap-1 font-serif font-extrabold text-brand-choco">
+                <span id="spotlightIndexBadge" class="text-4xl sm:text-5xl">01</span>
+                <span class="text-lg text-brand-chocoSoft">/07</span>
+              </div>
+              <span id="spotlightTag" class="block text-xs font-extrabold uppercase tracking-widest text-brand-caramel">The House Standard</span>
+              <h3 id="spotlightTitle" class="font-serif font-extrabold text-3xl sm:text-4xl text-brand-choco leading-tight">Classic Chocolate</h3>
+            </div>
+
+            <!-- Center Artwork -->
+            <div class="lg:col-span-4 flex items-center justify-center py-4">
+              <div id="spotlightArtwork" class="w-56 h-56 sm:w-72 sm:h-72 aspect-square shrink-0 flex items-center justify-center drop-shadow-2xl transition-transform duration-500 hover:scale-105"></div>
+            </div>
+
+            <!-- Right Description & Quick Actions -->
+            <div class="lg:col-span-4 space-y-5 text-center lg:text-left">
+              <p id="spotlightDesc" class="text-sm sm:text-base text-brand-chocoSoft leading-relaxed font-medium"></p>
+              <div class="text-sm font-extrabold text-brand-choco">
+                Harga Satuan: <span id="spotlightSinglePrice" class="text-brand-caramel">Rp 8.500</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <button type="button" id="spotlightAddBoxBtn" class="px-5 py-3 rounded-full bg-brand-choco text-brand-oat text-xs sm:text-sm font-bold hover:bg-brand-chocoSoft transition-all">
+                  + Tambah ke Box
+                </button>
+                <button type="button" id="spotlightAddSingleBtn" class="px-5 py-3 rounded-full bg-brand-pink text-brand-choco text-xs sm:text-sm font-bold hover:bg-white border border-brand-choco/15 transition-all">
+                  Beli Satuan
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dots Selector -->
+          <div id="spotlightDots" class="flex items-center justify-center gap-2.5 mt-8 pt-6 border-t border-brand-choco/10"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SIGNATURE DRINKS MENU (8 MENU DRINKS FROM IMAGE) -->
+    <section id="drinks-menu" class="py-16 sm:py-24 bg-brand-blush border-t border-brand-choco/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-brand-matcha">Freshly Poured</span>
+            <h2 class="font-serif font-extrabold text-3xl sm:text-5xl text-brand-choco mt-1">Signature Drinks</h2>
+            <p class="text-sm text-brand-chocoSoft mt-2">8 varian minuman segar teman makan cookies hangat — bisa pilih takaran es &amp; gula.</p>
+          </div>
+          <div id="drinkCategoryFilters" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="drinksMenuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS (4-STEP SCROLL CARDS) -->
+    <section id="how-it-works" class="py-16 sm:py-24 bg-brand-choco text-brand-oat">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-pink">How It Works</span>
+          <h2 class="font-serif font-extrabold text-3xl sm:text-5xl text-white mt-2">Dari layar HP langsung dipanggang untukmu.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="rounded-3xl bg-brand-pink text-brand-choco p-6 space-y-3">
+            <span class="font-serif font-extrabold text-2xl block">01</span>
+            <h3 class="font-serif font-extrabold text-xl">Rakit Box &amp; Minuman</h3>
+            <p class="text-xs sm:text-sm text-brand-chocoSoft leading-relaxed">Pilih Box Isi 2, 3, 4, 5, atau 6 cookies lumer dan tambahkan minuman seasalt atau kopi susu favoritmu.</p>
+          </div>
+          <div class="rounded-3xl bg-brand-oat text-brand-choco p-6 space-y-3">
+            <span class="font-serif font-extrabold text-2xl block">02</span>
+            <h3 class="font-serif font-extrabold text-xl">Kirim ke WhatsApp</h3>
+            <p class="text-xs sm:text-sm text-brand-chocoSoft leading-relaxed">Tanpa perlu bikin akun! Isi nama &amp; pilih Ambil Sendiri atau Delivery, struk otomatis masuk ke WA 0889-8725-9634.</p>
+          </div>
+          <div class="rounded-3xl bg-brand-pinkLight text-brand-choco p-6 space-y-3">
+            <span class="font-serif font-extrabold text-2xl block">03</span>
+            <h3 class="font-serif font-extrabold text-xl">Fresh Baked di Dapur</h3>
+            <p class="text-xs sm:text-sm text-brand-chocoSoft leading-relaxed">Order langsung tampil di Live Kitchen Board dan dipanggang hangat sesuai urutan pesanan.</p>
+          </div>
+          <div class="rounded-3xl bg-white text-brand-choco p-6 space-y-3">
+            <span class="font-serif font-extrabold text-2xl block">04</span>
+            <h3 class="font-serif font-extrabold text-xl">Siap Dinikmati</h3>
+            <p class="text-xs sm:text-sm text-brand-chocoSoft leading-relaxed">Dikemas rapi dalam box pink ikonik Dhakoos’s Sweet, siap diambil atau diantar ke alamatmu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FOOTER & CALL TO ACTION -->
+    <footer class="bg-brand-pink pt-16 pb-24 text-brand-choco border-t border-brand-choco/15">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-6">
+        <h2 class="font-serif font-extrabold text-4xl sm:text-6xl tracking-tight">Hungry yet?</h2>
+        <p class="text-sm sm:text-base font-medium text-brand-chocoSoft max-w-md mx-auto">
+          Pesan sekarang lewat website atau chat langsung ke WhatsApp resmi kami di <strong>0889-8725-9634</strong>.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="#box-builder" class="px-7 py-3.5 rounded-full bg-brand-choco text-brand-oat font-bold text-sm hover:bg-brand-chocoSoft transition-all">
+            Build Your Box
+          </a>
+          <a href="https://wa.me/6288987259634?text=Halo%20Dhakoos%E2%80%99s%20Sweet!%20Saya%20ingin%20order%20cookies%20%26%20minuman%20%F0%9F%8D%AA%F0%9F%A5%A4" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-full bg-white text-brand-choco font-bold text-sm border border-brand-choco/20 hover:bg-brand-oat transition-all">
+            WhatsApp 0889-8725-9634 ↗
+          </a>
+        </div>
+
+        <div class="pt-10 mt-10 border-t border-brand-choco/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-bold text-brand-chocoSoft">
+          <span class="font-serif font-extrabold text-xl text-brand-choco">dhakoos’s sweet</span>
+          <span>Buka Setiap Hari • Pickup &amp; Delivery • WA: 0889-8725-9634</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- LIVE KITCHEN BOARD VIEW                                   -->
+  <!-- ========================================================= -->
+  <section id="kitchenBoardView" class="hidden min-h-screen bg-brand-oat py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-brand-choco/12 shadow-soft">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">Live Kitchen Board</span>
+          <h2 class="font-serif font-extrabold text-2xl sm:text-3xl text-brand-choco mt-1">Antrean Dapur Dhakoos’s Sweet</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="triggerTestEmailNotification()" class="px-4 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 transition-colors">
+            📧 Tes Notif Email
+          </button>
+          <button type="button" onclick="simulateKitchenOrder()" class="px-4 py-2.5 rounded-full bg-brand-pink text-brand-choco text-xs font-extrabold hover:bg-brand-pinkLight transition-colors">
+            + Simulasi Order Masuk
+          </button>
+          <button type="button" onclick="copyKitchenSummaryWA()" class="px-4 py-2.5 rounded-full bg-brand-choco text-brand-oat text-xs font-bold hover:bg-brand-chocoSoft transition-colors">
+            Salin Rekap Dapur
+          </button>
+        </div>
+      </div>
+
+      <!-- Email Notification Info Banner -->
+      <div class="bg-brand-blush border border-brand-choco/15 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0">✉️</span>
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold text-brand-choco">
+              Notifikasi Email Otomatis Aktif → <span id="displayOwnerEmail" class="underline decoration-brand-caramel text-brand-caramel">fatmasemesteryaa@gmail.com</span>
+            </p>
+            <p class="text-[11px] sm:text-xs text-brand-chocoSoft mt-0.5">
+              Setiap checkout langsung mengirim email ke inbox kamu tanpa perlu pembeli membuka aplikasi email. Klik <strong>Tes Notif Email</strong> sekali untuk aktivasi pertama kali.
+            </p>
+          </div>
+        </div>
+        <span id="kitchenEmailTestStatus" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-white border border-brand-choco/15 text-brand-choco shrink-0 self-start sm:self-center">
+          Siap Mengirim
+        </span>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-3xl border border-brand-choco/10">
+          <span class="text-xs font-bold text-brand-chocoSoft block">Order Aktif</span>
+          <span id="kbActiveCount" class="font-serif font-extrabold text-3xl text-brand-choco mt-1 block">0</span>
+        </div>
+        <div class="bg-white p-5 rounded-3xl border border-brand-choco/10">
+          <span class="text-xs font-bold text-brand-chocoSoft block">Cookies Dipanggang</span>
+          <span id="kbCookieTotal" class="font-serif font-extrabold text-3xl text-brand-caramel mt-1 block">0</span>
+        </div>
+        <div class="bg-white p-5 rounded-3xl border border-brand-choco/10">
+          <span class="text-xs font-bold text-brand-chocoSoft block">Minuman Diracik</span>
+          <span id="kbDrinkTotal" class="font-serif font-extrabold text-3xl text-brand-matcha mt-1 block">0</span>
+        </div>
+      </div>
+
+      <!-- 3 Kanban Columns -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-5 border border-brand-choco/12">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-brand-choco/10">
+            <h3 class="font-serif font-extrabold text-lg text-brand-choco">Baru Masuk</h3>
+            <span id="colCount-new" class="px-2.5 py-0.5 rounded-full bg-brand-pink text-brand-choco text-xs font-extrabold">0</span>
+          </div>
+          <div id="kitchenCol-new" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border border-brand-choco/12">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-brand-choco/10">
+            <h3 class="font-serif font-extrabold text-lg text-brand-choco">Sedang Dipanggang</h3>
+            <span id="colCount-baking" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-brand-choco text-xs font-extrabold">0</span>
+          </div>
+          <div id="kitchenCol-baking" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border border-brand-choco/12">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-brand-choco/10">
+            <h3 class="font-serif font-extrabold text-lg text-brand-choco">Siap Diambil / Kirim</h3>
+            <span id="colCount-ready" class="px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-950 text-xs font-extrabold">0</span>
+          </div>
+          <div id="kitchenCol-ready" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Bake & Drink Tally -->
+      <div class="bg-brand-choco text-brand-oat rounded-3xl p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <h4 class="font-serif font-bold text-lg text-brand-pink mb-3">Rekap Panggangan Cookies</h4>
+          <div id="bakeCounterCookies" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+        </div>
+        <div>
+          <h4 class="font-serif font-bold text-lg text-brand-pink mb-3">Rekap Racikan Minuman</h4>
+          <div id="bakeCounterDrinks" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/6288987259634?text=Halo%20Dhakoos%E2%80%99s%20Sweet!%20Saya%20mau%20pesan%20%F0%9F%8D%AA%F0%9F%A5%A4" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Dhakoos's Sweet" class="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-full bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow-xl hover:bg-emerald-700 hover:scale-105 transition-all flex items-center gap-2">
+    <span class="text-base">💬</span>
+    <span class="hidden sm:inline">WA 0889-8725-9634</span>
+  </a>
+
+  <!-- ========================================================= -->
+  <!-- DRINK CUSTOMIZATION MODAL                                 -->
+  <!-- ========================================================= -->
+  <div id="drinkModal" class="fixed inset-0 z-50 hidden bg-brand-choco/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-brand-blush w-full max-w-md rounded-[32px] p-6 border-2 border-brand-choco/15 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div id="drinkModalCup" class="w-16 h-20 shrink-0 bg-white rounded-2xl p-1.5 border border-brand-choco/10 flex items-center justify-center"></div>
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-matcha block">Custom Minuman</span>
+            <h3 id="drinkModalName" class="font-serif font-extrabold text-xl text-brand-choco">Matcha Latte</h3>
+            <span id="drinkModalPrice" class="text-sm font-extrabold text-brand-caramel">Rp 15.000</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeDrinkModal()" class="w-9 h-9 rounded-full bg-brand-oat text-brand-choco font-bold hover:bg-brand-pink">✕</button>
+      </div>
+
+      <div>
+        <label class="text-xs font-extrabold uppercase tracking-wider text-brand-chocoSoft block mb-2">Level Es</label>
+        <div id="drinkIceOptions" class="grid grid-cols-3 gap-2"></div>
+      </div>
+
+      <div>
+        <label class="text-xs font-extrabold uppercase tracking-wider text-brand-chocoSoft block mb-2">Level Gula</label>
+        <div id="drinkSugarOptions" class="grid grid-cols-3 gap-2"></div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-brand-choco/10">
+        <div class="flex items-center gap-3 bg-white px-3 py-1.5 rounded-full border border-brand-choco/15">
+          <button type="button" onclick="changeDrinkModalQty(-1)" class="w-7 h-7 rounded-full bg-brand-oat font-extrabold text-brand-choco">−</button>
+          <span id="drinkModalQty" class="font-extrabold text-sm w-5 text-center">1</span>
+          <button type="button" onclick="changeDrinkModalQty(1)" class="w-7 h-7 rounded-full bg-brand-oat font-extrabold text-brand-choco">+</button>
+        </div>
+
+        <button type="button" onclick="confirmAddDrinkToCart()" class="px-5 py-3 rounded-full bg-brand-choco text-brand-oat text-xs sm:text-sm font-bold hover:bg-brand-chocoSoft transition-all">
+          Tambah • <span id="drinkModalSubtotal">Rp 15.000</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SLIDE-OVER CART DRAWER                                    -->
+  <!-- ========================================================= -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-brand-choco/55 backdrop-blur-xs justify-end">
+    <div class="bg-brand-blush w-full max-w-md h-full flex flex-col shadow-2xl border-l border-brand-choco/15">
+      <div class="p-6 border-b border-brand-choco/10 flex items-center justify-between bg-white">
+        <div>
+          <h3 class="font-serif font-extrabold text-2xl text-brand-choco">Keranjangmu</h3>
+          <p class="text-xs text-brand-chocoSoft">Siap dikirim ke WhatsApp Dhakoos’s Sweet</p>
+        </div>
+        <button type="button" onclick="closeCartDrawer()" class="w-9 h-9 rounded-full bg-brand-oat text-brand-choco font-bold hover:bg-brand-pink">✕</button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div class="p-6 bg-white border-t border-brand-choco/10 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-bold text-brand-chocoSoft">Total Pembayaran</span>
+          <span id="cartSubtotalDisplay" class="font-serif font-extrabold text-2xl text-brand-choco">Rp 0</span>
+        </div>
+        <button type="button" id="cartCheckoutBtn" onclick="openCheckoutModal()" class="w-full py-4 rounded-full bg-brand-choco text-brand-oat font-extrabold text-sm hover:bg-brand-chocoSoft transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+          Lanjut Checkout →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 3-STEP CHECKOUT MODAL                                     -->
+  <!-- ========================================================= -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-brand-choco/65 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-brand-blush w-full max-w-lg rounded-[32px] p-6 sm:p-7 border-2 border-brand-choco/15 shadow-2xl my-auto">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2 text-xs font-extrabold">
+          <span id="checkoutStepIndicator1" class="px-3 py-1 rounded-full bg-brand-choco text-brand-pink">1. Ringkasan</span>
+          <span id="checkoutStepIndicator2" class="px-3 py-1 rounded-full bg-brand-oat text-brand-chocoSoft">2. Data Pemesan</span>
+          <span id="checkoutStepIndicator3" class="px-3 py-1 rounded-full bg-brand-oat text-brand-chocoSoft">3. Kirim WA</span>
+        </div>
+        <button type="button" onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-brand-oat text-brand-choco font-bold hover:bg-brand-pink">✕</button>
+      </div>
+
+      <!-- Step 1: Review Cart -->
+      <div id="checkoutStep1" class="space-y-4">
+        <h3 class="font-serif font-extrabold text-2xl text-brand-choco">Cek Ulang Pesananmu</h3>
+        <div id="checkoutStep1Summary" class="max-h-60 overflow-y-auto space-y-2 pr-1"></div>
+        <div class="p-4 rounded-2xl bg-brand-oat flex items-center justify-between">
+          <span class="text-xs font-bold text-brand-chocoSoft">Total Tagihan</span>
+          <span id="checkoutStep1Total" class="font-serif font-extrabold text-xl text-brand-choco">Rp 0</span>
+        </div>
+        <button type="button" onclick="goToCheckoutStep(2)" class="w-full py-3.5 rounded-full bg-brand-choco text-brand-oat font-bold text-sm hover:bg-brand-chocoSoft transition-all">
+          Isi Data Pemesan →
+        </button>
+      </div>
+
+      <!-- Step 2: Customer Details -->
+      <div id="checkoutStep2" class="hidden space-y-4">
+        <h3 class="font-serif font-extrabold text-2xl text-brand-choco">Data Pemesan</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold text-brand-chocoSoft block mb-1">Nama Pemesan *</label>
+            <input id="custNameInput" type="text" placeholder="Contoh: Cinya" class="w-full px-4 py-3 rounded-2xl bg-white border border-brand-choco/20 text-sm font-medium focus:outline-none focus:border-brand-choco" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-brand-chocoSoft block mb-1">No. WhatsApp Pembeli *</label>
+            <input id="custContactInput" type="tel" placeholder="Contoh: 085524345184" class="w-full px-4 py-3 rounded-2xl bg-white border border-brand-choco/20 text-sm font-medium focus:outline-none focus:border-brand-choco" />
+          </div>
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-brand-chocoSoft block mb-1.5">Metode Pengambilan</label>
+          <div id="deliveryMethodOptions" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-brand-chocoSoft block mb-1.5">Metode Pembayaran</label>
+          <div id="paymentMethodOptions" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <div>
+          <label id="custAddressLabel" class="text-xs font-bold text-brand-chocoSoft block mb-1">Catatan Tambahan (Opsional)</label>
+          <textarea id="custAddressNoteInput" rows="2" placeholder="Contoh: Kasih gift card ya kak" class="w-full px-4 py-3 rounded-2xl bg-white border border-brand-choco/20 text-sm font-medium focus:outline-none focus:border-brand-choco"></textarea>
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <button type="button" onclick="goToCheckoutStep(1)" class="px-5 py-3.5 rounded-full bg-brand-oat text-brand-choco font-bold text-xs sm:text-sm">← Kembali</button>
+          <button type="button" onclick="validateAndGoStep3()" class="flex-1 py-3.5 rounded-full bg-brand-choco text-brand-oat font-bold text-xs sm:text-sm hover:bg-brand-chocoSoft transition-all">
+            Pratinjau Struk WA →
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: WhatsApp Receipt Preview -->
+      <div id="checkoutStep3" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif font-extrabold text-xl text-brand-choco">Struk Pesanan WhatsApp</h3>
+          <button type="button" onclick="copyCurrentReceiptText()" class="px-3 py-1.5 rounded-full bg-brand-oat text-brand-choco text-xs font-bold hover:bg-brand-pink">
+            Salin Teks
+          </button>
+        </div>
+
+        <pre id="waReceiptPreviewBox" class="bg-white p-4 rounded-2xl border border-brand-choco/15 text-xs font-sans whitespace-pre-wrap leading-relaxed text-brand-choco max-h-60 overflow-y-auto"></pre>
+
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="goToCheckoutStep(2)" class="px-5 py-3.5 rounded-full bg-brand-oat text-brand-choco font-bold text-xs sm:text-sm">← Ubah Data</button>
+          <button type="button" onclick="confirmAndSendToWhatsApp()" class="flex-1 py-3.5 rounded-full bg-emerald-600 text-white font-extrabold text-xs sm:text-sm hover:bg-emerald-700 transition-all shadow-lg">
+            Kirim ke WA &amp; Email ↗
+          </button>
+        </div>
+      </div>
+
+      <!-- Step Success -->
+      <div id="checkoutStepSuccess" class="hidden text-center space-y-4 py-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl mx-auto font-bold">✓</div>
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-brand-caramel">Pesanan Terkirim</span>
+          <h3 class="font-serif font-extrabold text-2xl text-brand-choco mt-1">Kode Order <span id="generatedOrderCode">#DHK-104</span></h3>
+          <p class="text-xs sm:text-sm text-brand-chocoSoft mt-2">
+            Pesananmu sudah diteruskan ke WhatsApp dan notifikasi email dapur <strong>Dhakoos’s Sweet</strong>.
+          </p>
+          <div id="emailNotifyStatusBadge" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">
+            <span>⏳ Mengirim notifikasi email otomatis...</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <a id="directWaFallbackLink"
+             href="https://wa.me/6288987259634"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="flex-1 py-3.5 px-4 rounded-full bg-emerald-600 text-white font-bold text-xs sm:text-sm hover:bg-emerald-700 transition-all flex items-center justify-center gap-1.5">
+            <span>Buka WhatsApp Sekarang</span>
+            <span>↗</span>
+          </a>
+          <button type="button" onclick="viewOrderOnKitchenBoard()" class="flex-1 py-3.5 px-4 rounded-full bg-brand-choco text-brand-oat font-bold text-xs sm:text-sm hover:bg-brand-chocoSoft transition-all">
+            Lihat Kitchen Board →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & CUSTOM SVG ARTWORK         -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. STORE CONFIGURATION & PRODUCT DATA
+    // ---------------------------------------------------------
+    const OFFICIAL_WA_NUMBER = '6288987259634';
+    // Ganti alamat email di bawah ini jika ingin notifikasi masuk ke email lain
+    const OWNER_NOTIFY_EMAIL = 'fatmasemesteryaa@gmail.com';
+
+    const COOKIES = [
+      {
+        id: 'classic-chocolate',
+        name: 'Classic Chocolate',
+        tag: 'The House Standard',
+        description: 'Adonan brown butter lembut dengan potongan dark & milk chocolate chunks yang meleleh di setiap gigitan.',
+        singlePrice: 8500
+      },
+      {
+        id: 'red-velvet',
+        name: 'Red Velvet',
+        tag: 'The Tangy One',
+        description: 'Soft red velvet cookie dengan isian cream cheese lumer dan taburan white chocolate chips.',
+        singlePrice: 9500
+      },
+      {
+        id: 'biscoff',
+        name: 'Biscoff',
+        tag: 'The One That Drips',
+        description: 'Cookie karamel dengan selai Lotus Biscoff meleleh di tengah dan mahkota biskuit Biscoff renyah.',
+        singlePrice: 9500
+      },
+      {
+        id: 'white-kitkat',
+        name: 'White KitKat',
+        tag: 'The White Chocolate One',
+        description: 'Isian white chocolate creamy, siraman glasir susu, dan potongan wafer KitKat renyah di atasnya.',
+        singlePrice: 9500
+      },
+      {
+        id: 'reeses',
+        name: "Reese's",
+        tag: 'The Salty-Sweet One',
+        description: 'Perpaduan dark chocolate dough dengan selai kacang gurih-manis dan cup cokelat Reese’s.',
+        singlePrice: 9500
+      },
+      {
+        id: 'oreo',
+        name: 'Oreo',
+        tag: 'The Extra One',
+        description: 'Double cocoa dough dengan krim vanila lembut, white chocolate, dan biskuit Oreo utuh.',
+        singlePrice: 9000
+      },
+      {
+        id: 'toasted-marshmallow',
+        name: 'Toasted Marshmallow',
+        tag: 'The Campfire One',
+        description: 'Brown butter cookie dengan marshmallow panggang keemasan yang stretchy dan chocolate chunks.',
+        singlePrice: 9500
+      }
+    ];
+
+    const BOX_CONFIGS = [
+      { size: 2, label: 'Isi 2', price: 16000 },
+      { size: 3, label: 'Isi 3', price: 23000 },
+      { size: 4, label: 'Isi 4', price: 30000 },
+      { size: 5, label: 'Isi 5', price: 37000 },
+      { size: 6, label: 'Isi 6', price: 44000 }
+    ];
+
+    const BOX_PRICES = {
+      2: 16000,
+      3: 23000,
+      4: 30000,
+      5: 37000,
+      6: 44000
+    };
+
+    const DRINKS = [
+      {
+        id: 'matcha-seasalt-latte',
+        name: 'Matcha Seasalt Latte',
+        category: 'Matcha',
+        price: 19000,
+        badge: 'Best Seller',
+        description: 'Uji matcha pekat berpadu susu segar dan krim seasalt gurih lembut di atasnya.'
+      },
+      {
+        id: 'matcha-latte',
+        name: 'Matcha Latte',
+        category: 'Matcha',
+        price: 15000,
+        badge: 'Classic',
+        description: 'Pure ceremonial-grade matcha dengan fresh milk creamy yang seimbang.'
+      },
+      {
+        id: 'vanilla-matcha',
+        name: 'Vanilla Matcha',
+        category: 'Matcha',
+        price: 19000,
+        badge: 'Sweet & Floral',
+        description: 'Aroma ekstrak vanila harum berpadu harmonis dengan earthy matcha latte.'
+      },
+      {
+        id: 'fresh-milk-vanilla',
+        name: 'Fresh Milk Vanilla',
+        category: 'Non-Coffee',
+        price: 12000,
+        badge: 'Cookie Partner',
+        description: 'Susu segar dingin dengan sirup vanila lembut — pasangan paling pas untuk cookies hangat.'
+      },
+      {
+        id: 'kopi-susu-vilavida',
+        name: 'Kopi Susu Vilavida',
+        category: 'Coffee',
+        price: 12000,
+        badge: 'Signature',
+        description: 'Espresso house blend dengan susu creamy dan sentuhan manis karamel khas.'
+      },
+      {
+        id: 'kopi-susu-vanilla',
+        name: 'Kopi Susu Vanilla',
+        category: 'Coffee',
+        price: 15000,
+        badge: 'Smooth',
+        description: 'Kopi susu lembut dengan lapisan sirup vanila aromatik yang ringan di tenggorokan.'
+      },
+      {
+        id: 'butterscotch-seasalt',
+        name: 'Butterscotch Seasalt',
+        category: 'Seasalt Series',
+        price: 18000,
+        badge: 'Favorit',
+        description: 'Saus butterscotch karamel dengan espresso, susu segar, dan foam seasalt gurih.'
+      },
+      {
+        id: 'gula-aren-seasalt',
+        name: 'Gula Aren Seasalt',
+        category: 'Seasalt Series',
+        price: 15000,
+        badge: 'Local Classic',
+        description: 'Kopi susu gula aren asli Nusantara ditutup krim seasalt lembut di permukaan.'
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. HELPERS
+    // ---------------------------------------------------------
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function normalizePhoneID(raw) {
+      const cleaned = (raw || '').replace(/[^\d+]/g, '');
+      if (cleaned.startsWith('8')) return '0' + cleaned;
+      return cleaned || '-';
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-3 rounded-2xl bg-brand-choco text-brand-oat text-xs font-bold shadow-xl border border-brand-pink/30 transition-all duration-300';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    // ---------------------------------------------------------
+    // 3. CUSTOM DETAILED TOP-DOWN COOKIE SVG GENERATOR
+    // ---------------------------------------------------------
+    function getCookieSVG(cookieId, className = 'w-full h-full') {
+      const svgOpen = `<svg viewBox="0 0 200 200" width="200" height="200" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;" class="${className}" xmlns="http://www.w3.org/2000/svg">`;
+      switch (cookieId) {
+        case 'classic-chocolate':
+          return `
+            ${svgOpen}
+              <path d="M100,12 C125,11 148,22 166,39 C182,55 189,79 188,103 C187,128 176,153 157,169 C138,185 112,190 87,187 C62,184 37,172 24,151 C11,130 10,102 16,78 C22,53 38,31 60,20 C73,14 86,12 100,12 Z" fill="url(#grad-dough-classic)" stroke="#6D3D19" stroke-width="3"/>
+              <path d="M48,68 Q72,62 85,78 M120,45 Q138,60 132,78 M65,135 Q92,126 112,142 M135,120 Q152,130 148,148" stroke="#8A4E22" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.55"/>
+              <ellipse cx="68" cy="54" rx="14" ry="11" transform="rotate(-15 68 54)" fill="#381A10"/>
+              <ellipse cx="128" cy="62" rx="16" ry="12" transform="rotate(20 128 62)" fill="#2B120A"/>
+              <ellipse cx="96" cy="98" rx="18" ry="14" transform="rotate(-8 96 98)" fill="#3D1D14"/>
+              <ellipse cx="54" cy="112" rx="13" ry="10" transform="rotate(25 54 112)" fill="#4D261A"/>
+              <ellipse cx="142" cy="116" rx="15" ry="11" transform="rotate(-22 142 116)" fill="#2B120A"/>
+              <ellipse cx="92" cy="148" rx="15" ry="11" transform="rotate(12 92 148)" fill="#381A10"/>
+              <circle cx="102" cy="44" r="7" fill="#4D261A"/>
+              <circle cx="152" cy="84" r="6" fill="#381A10"/>
+              <circle cx="42" cy="82" r="6.5" fill="#2B120A"/>
+              <path d="M90,92 Q98,89 104,94" stroke="#8C5845" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <path d="M122,57 Q130,54 135,59" stroke="#8C5845" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>`;
+
+        case 'red-velvet':
+          return `
+            ${svgOpen}
+              <path d="M100,13 C127,13 151,24 168,42 C184,59 190,84 187,108 C184,132 171,156 151,170 C131,185 104,190 79,185 C54,180 32,165 21,143 C10,121 11,94 19,70 C27,46 45,27 68,18 C78,14 89,13 100,13 Z" fill="url(#grad-dough-rv)" stroke="#4A0912" stroke-width="3"/>
+              <path d="M72,96 C66,76 88,60 108,66 C128,72 136,96 124,115 C112,134 84,136 72,118 C64,106 72,88 88,85 C102,82 112,92 108,104 C104,113 91,113 88,104" fill="#FFF9F2" stroke="#EADBC8" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="54" cy="58" r="8" fill="#FFFDF9" stroke="#E5D3BE" stroke-width="1.5"/>
+              <circle cx="144" cy="56" r="7.5" fill="#FFFDF9" stroke="#E5D3BE" stroke-width="1.5"/>
+              <circle cx="152" cy="118" r="8.5" fill="#FFFDF9" stroke="#E5D3BE" stroke-width="1.5"/>
+              <circle cx="52" cy="134" r="8" fill="#FFFDF9" stroke="#E5D3BE" stroke-width="1.5"/>
+              <circle cx="106" cy="156" r="7.5" fill="#FFFDF9" stroke="#E5D3BE" stroke-width="1.5"/>
+            </svg>`;
+
+        case 'biscoff':
+          return `
+            ${svgOpen}
+              <path d="M100,12 C126,12 150,23 167,41 C183,58 189,82 187,106 C185,130 172,154 152,169 C132,184 105,189 80,185 C55,181 33,166 22,144 C11,122 12,95 20,71 C28,47 46,27 69,18 C79,14 90,12 100,12 Z" fill="url(#grad-dough-biscoff)" stroke="#6B3A12" stroke-width="3"/>
+              <path d="M68,84 C74,64 114,60 128,76 C142,92 138,122 118,132 C98,142 68,134 62,114 C58,100 63,94 68,84 Z" fill="#A6551E" opacity="0.92"/>
+              <ellipse cx="98" cy="98" rx="24" ry="18" fill="#C46B29"/>
+              <g transform="translate(102, 95) rotate(-18) translate(-34, -18)">
+                <rect x="0" y="0" width="68" height="36" rx="5" fill="#B55D22" stroke="#682E0A" stroke-width="2.5"/>
+                <rect x="5" y="5" width="58" height="26" rx="2" fill="none" stroke="#E08B4B" stroke-width="1.5"/>
+                <text x="34" y="22" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#FBE5CE" text-anchor="middle">Biscoff</text>
+              </g>
+              <circle cx="52" cy="64" r="4" fill="#6E350E"/>
+              <circle cx="148" cy="68" r="4.5" fill="#6E350E"/>
+              <circle cx="58" cy="142" r="4" fill="#6E350E"/>
+            </svg>`;
+
+        case 'white-kitkat':
+          return `
+            ${svgOpen}
+              <path d="M100,12 C125,11 148,22 166,39 C182,55 189,79 188,103 C187,128 176,153 157,169 C138,185 112,190 87,187 C62,184 37,172 24,151 C11,130 10,102 16,78 C22,53 38,31 60,20 C73,14 86,12 100,12 Z" fill="url(#grad-dough-wk)" stroke="#6B3C18" stroke-width="3"/>
+              <path d="M46,72 Q98,48 154,74 M40,102 Q102,80 160,106 M52,132 Q100,114 148,136" stroke="#FFFDF8" stroke-width="9" fill="none" stroke-linecap="round" opacity="0.92"/>
+              <circle cx="62" cy="54" r="8" fill="#3B1C12"/>
+              <circle cx="138" cy="54" r="8.5" fill="#3B1C12"/>
+              <circle cx="56" cy="146" r="8" fill="#3B1C12"/>
+              <circle cx="142" cy="146" r="8.5" fill="#3B1C12"/>
+              <g transform="translate(86, 86) rotate(-22)">
+                <rect x="-24" y="-11" width="48" height="22" rx="3" fill="#FAF4E8" stroke="#D1C0A8" stroke-width="2"/>
+                <line x1="-14" y1="0" x2="14" y2="0" stroke="#DFD0BA" stroke-width="2"/>
+              </g>
+              <g transform="translate(116, 114) rotate(16)">
+                <rect x="-24" y="-11" width="48" height="22" rx="3" fill="#FAF4E8" stroke="#D1C0A8" stroke-width="2"/>
+                <line x1="-14" y1="0" x2="14" y2="0" stroke="#DFD0BA" stroke-width="2"/>
+              </g>
+            </svg>`;
+
+        case 'reeses':
+          return `
+            ${svgOpen}
+              <path d="M100,12 C126,12 150,23 167,41 C183,58 189,82 187,106 C185,130 172,154 152,169 C132,184 105,189 80,185 C55,181 33,166 22,144 C11,122 12,95 20,71 C28,47 46,27 69,18 C79,14 90,12 100,12 Z" fill="url(#grad-dough-reeses)" stroke="#5E3210" stroke-width="3"/>
+              <circle cx="100" cy="100" r="34" fill="#C97F36" opacity="0.85"/>
+              <circle cx="100" cy="100" r="26" fill="#462013" stroke="#291109" stroke-width="3" stroke-dasharray="6 3"/>
+              <circle cx="100" cy="100" r="18" fill="#5A2B1B"/>
+              <path d="M90,96 Q100,88 110,96" stroke="#D1883C" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <ellipse cx="58" cy="60" rx="11" ry="8" fill="#3D1D14"/>
+              <ellipse cx="144" cy="64" rx="11" ry="8" fill="#3D1D14"/>
+              <ellipse cx="56" cy="136" rx="12" ry="9" fill="#3D1D14"/>
+              <ellipse cx="142" cy="138" rx="11" ry="8" fill="#3D1D14"/>
+            </svg>`;
+
+        case 'oreo':
+          return `
+            ${svgOpen}
+              <path d="M100,12 C126,12 150,23 167,41 C183,58 189,82 187,106 C185,130 172,154 152,169 C132,184 105,189 80,185 C55,181 33,166 22,144 C11,122 12,95 20,71 C28,47 46,27 69,18 C79,14 90,12 100,12 Z" fill="url(#grad-dough-oreo)" stroke="#0E0908" stroke-width="3"/>
+              <path d="M52,78 Q100,58 148,78 M46,118 Q100,98 154,118" stroke="#F8F5F0" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.9"/>
+              <g transform="translate(100, 96) rotate(-15)">
+                <circle cx="0" cy="0" r="24" fill="#1F1918" stroke="#0B0808" stroke-width="2.5"/>
+                <circle cx="0" cy="0" r="17" fill="none" stroke="#594C49" stroke-width="2" stroke-dasharray="4 3"/>
+                <text x="0" y="4" font-family="sans-serif" font-size="8" font-weight="900" fill="#B5ABA8" text-anchor="middle">OREO</text>
+              </g>
+              <rect x="48" y="52" width="14" height="12" rx="3" transform="rotate(15 48 52)" fill="#FAF7F2"/>
+              <rect x="136" y="54" width="13" height="11" rx="3" transform="rotate(-20 136 54)" fill="#FAF7F2"/>
+              <rect x="54" y="138" width="14" height="11" rx="3" transform="rotate(-12 54 138)" fill="#FAF7F2"/>
+              <rect x="134" y="136" width="15" height="12" rx="3" transform="rotate(18 134 136)" fill="#FAF7F2"/>
+            </svg>`;
+
+        case 'toasted-marshmallow':
+        default:
+          return `
+            ${svgOpen}
+              <path d="M100,12 C126,12 150,23 167,41 C183,58 189,82 187,106 C185,130 172,154 152,169 C132,184 105,189 80,185 C55,181 33,166 22,144 C11,122 12,95 20,71 C28,47 46,27 69,18 C79,14 90,12 100,12 Z" fill="url(#grad-dough-tm)" stroke="#683A14" stroke-width="3"/>
+              <path d="M62,72 C74,52 124,52 138,72 C152,92 146,128 126,140 C106,152 72,146 60,126 C48,106 50,92 62,72 Z" fill="#FFFDF9" stroke="#E6D5C1" stroke-width="2"/>
+              <ellipse cx="88" cy="84" rx="18" ry="11" transform="rotate(-15 88 84)" fill="#C67C3B" opacity="0.65"/>
+              <ellipse cx="116" cy="112" rx="20" ry="12" transform="rotate(20 116 112)" fill="#9E5720" opacity="0.72"/>
+              <ellipse cx="84" cy="118" rx="12" ry="8" fill="#B56A2B" opacity="0.55"/>
+              <ellipse cx="50" cy="68" rx="11" ry="8" fill="#3D1D14"/>
+              <ellipse cx="148" cy="68" rx="11" ry="8" fill="#3D1D14"/>
+              <ellipse cx="146" cy="138" rx="12" ry="9" fill="#3D1D14"/>
+              <ellipse cx="54" cy="138" rx="11" ry="8" fill="#3D1D14"/>
+            </svg>`;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 4. CUSTOM LAYERED ICED DRINK CUP SVG GENERATOR
+    // ---------------------------------------------------------
+    function getDrinkSVG(drinkId, className = 'w-28 h-36') {
+      const uid = drinkId + '-' + Math.random().toString(36).substring(2, 8);
+      const configs = {
+        'matcha-seasalt-latte': { bottom: '#FBF9F5', middle: '#5A853B', topSwirl: '#3E6624', foam: true, foamColor: '#FFFDF9' },
+        'matcha-latte': { bottom: '#FAF6EE', middle: '#6B9647', topSwirl: '#4B732C', foam: false },
+        'vanilla-matcha': { bottom: '#F6E8CE', middle: '#739D4E', topSwirl: '#527A32', foam: false },
+        'fresh-milk-vanilla': { bottom: '#F3E3C3', middle: '#FFFFFF', topSwirl: '#F8EFE0', foam: false },
+        'kopi-susu-vilavida': { bottom: '#F7EFE4', middle: '#C99666', topSwirl: '#6B3B1E', foam: false },
+        'kopi-susu-vanilla': { bottom: '#F5E6CE', middle: '#D4A373', topSwirl: '#7A4626', foam: false },
+        'butterscotch-seasalt': { bottom: '#D98A3C', middle: '#E3B686', topSwirl: '#7D4724', foam: true, foamColor: '#FFFDF8' },
+        'gula-aren-seasalt': { bottom: '#5C2C12', middle: '#E8D5C0', topSwirl: '#7C4321', foam: true, foamColor: '#FFFDF8' }
+      };
+      const cfg = configs[drinkId] || configs['kopi-susu-vilavida'];
+
+      return `
+        <svg viewBox="0 0 140 180" width="140" height="180" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;" class="${className}" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="cupClip-${uid}">
+              <path d="M30,44 L110,44 L100,162 C99,167 94,170 89,170 L51,170 C46,170 41,167 40,162 Z"/>
+            </clipPath>
+          </defs>
+          <ellipse cx="70" cy="173" rx="34" ry="5" fill="#3D1D14" opacity="0.14"/>
+          <g clip-path="url(#cupClip-${uid})">
+            <rect x="25" y="44" width="90" height="130" fill="${cfg.bottom}"/>
+            <path d="M25,76 Q55,86 75,74 T115,80 L115,135 Q85,125 60,138 T25,130 Z" fill="${cfg.middle}" opacity="0.9"/>
+            <path d="M25,44 L115,44 L115,84 Q88,96 66,82 T25,88 Z" fill="${cfg.topSwirl}"/>
+            <rect x="44" y="64" width="20" height="20" rx="4" transform="rotate(-14 54 74)" fill="#FFFFFF" opacity="0.38" stroke="#FFFFFF" stroke-width="1.2"/>
+            <rect x="74" y="68" width="21" height="21" rx="4" transform="rotate(18 84 78)" fill="#FFFFFF" opacity="0.34" stroke="#FFFFFF" stroke-width="1.2"/>
+            <rect x="56" y="92" width="19" height="19" rx="4" transform="rotate(8 65 101)" fill="#FFFFFF" opacity="0.28" stroke="#FFFFFF" stroke-width="1"/>
+            ${cfg.foam ? `
+              <rect x="25" y="44" width="90" height="22" fill="${cfg.foamColor}"/>
+              <path d="M25,65 Q42,72 58,65 T92,66 T115,64 L115,44 L25,44 Z" fill="${cfg.foamColor}"/>
+            ` : ''}
+          </g>
+          <path d="M30,44 L110,44 L100,162 C99,167 94,170 89,170 L51,170 C46,170 41,167 40,162 Z" fill="none" stroke="#3D1D14" stroke-width="2.5" opacity="0.35"/>
+          <line x1="39" y1="54" x2="46" y2="156" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+          <circle cx="70" cy="114" r="15" fill="#F6C8D8" stroke="#3D1D14" stroke-width="1.5"/>
+          <text x="70" y="117" font-family="Georgia, serif" font-size="8.5" font-weight="bold" fill="#3D1D14" text-anchor="middle">d’s</text>
+          <path d="M28,44 C28,28 45,20 70,20 C95,20 112,28 112,44 Z" fill="#FFFFFF" fill-opacity="0.7" stroke="#3D1D14" stroke-width="2.2" stroke-opacity="0.4"/>
+          <rect x="25" y="41" width="90" height="6" rx="3" fill="#FFFFFF" stroke="#3D1D14" stroke-width="2" stroke-opacity="0.45"/>
+          <rect x="64" y="16" width="12" height="5" rx="2.5" fill="#3D1D14"/>
+        </svg>`;
+    }
+
+    // ---------------------------------------------------------
+    // 5. STATE MANAGEMENT
+    // ---------------------------------------------------------
+    const state = {
+      boxSize: 6,
+      currentBoxSlots: [],
+      spotlightIndex: 0,
+      drinkCategory: 'Semua',
+      drinkModal: {
+        drinkId: null,
+        ice: 'Normal Ice',
+        sugar: 'Normal Sugar',
+        qty: 1
+      },
+      cart: [],
+      checkout: {
+        method: 'Ambil Sendiri',
+        payment: 'QRIS'
+      },
+      orderCounter: 104,
+      lastWaText: '',
+      lastWaUrl: '',
+      kitchenOrders: [
+        {
+          code: '#DHK-101',
+          customer: 'Nadia Putri',
+          contact: '0812-3456-7890',
+          method: 'Ambil Sendiri',
+          payment: 'QRIS',
+          note: 'Tolong dipanaskan sebentar sebelum diambil ya kak',
+          status: 'new',
+          timeAgo: '4 mnt lalu',
+          items: [
+            { type: 'box', title: 'Box Isi 4 Cookies', cookies: ['classic-chocolate', 'red-velvet', 'biscoff', 'toasted-marshmallow'] },
+            { type: 'drink', title: 'Matcha Seasalt Latte (Normal Ice, Less Sugar)', drinkId: 'matcha-seasalt-latte', qty: 1 }
+          ]
+        },
+        {
+          code: '#DHK-102',
+          customer: 'Dimas Pratama',
+          contact: '0857-9988-1122',
+          method: 'Delivery',
+          payment: 'Transfer Bank',
+          note: 'Jl. Melati No. 14, titip satpam depan',
+          status: 'baking',
+          timeAgo: '11 mnt lalu',
+          items: [
+            { type: 'box', title: 'Box Isi 6 Cookies', cookies: ['classic-chocolate', 'classic-chocolate', 'biscoff', 'white-kitkat', 'reeses', 'oreo'] },
+            { type: 'drink', title: 'Gula Aren Seasalt (Normal Ice, Normal Sugar)', drinkId: 'gula-aren-seasalt', qty: 2 }
+          ]
+        },
+        {
+          code: '#DHK-103',
+          customer: 'Tari Maharani',
+          contact: '0896-1122-3344',
+          method: 'Ambil Sendiri',
+          payment: 'QRIS',
+          note: 'Birthday gift card: Selamat Ulang Tahun!',
+          status: 'ready',
+          timeAgo: '19 mnt lalu',
+          items: [
+            { type: 'box', title: 'Box Isi 2 Cookies', cookies: ['red-velvet', 'biscoff'] },
+            { type: 'drink', title: 'Fresh Milk Vanilla (Less Ice, Normal Sugar)', drinkId: 'fresh-milk-vanilla', qty: 1 }
+          ]
+        }
+      ]
+    };
+
+    // ---------------------------------------------------------
+    // 6. COOKIE BOX BUILDER (ISI 2, 3, 4, 5, 6)
+    // ---------------------------------------------------------
+    function setBoxSize(size) {
+      state.boxSize = size;
+      if (state.currentBoxSlots.length > size) {
+        state.currentBoxSlots = state.currentBoxSlots.slice(0, size);
+      }
+      renderBoxSizeButtons();
+      renderBoxTray(false);
+    }
+
+    function renderBoxSizeButtons() {
+      const container = document.getElementById('boxSizeSelector');
+      container.innerHTML = BOX_CONFIGS.map(cfg => {
+        const active = cfg.size === state.boxSize;
+        return `
+          <button type="button" onclick="setBoxSize(${cfg.size})"
+            class="py-2.5 px-1.5 rounded-2xl text-center transition-all border ${active
+              ? 'bg-brand-pink text-brand-choco border-brand-pink font-extrabold shadow-md scale-[1.03]'
+              : 'bg-brand-chocoSoft/70 text-brand-oat border-brand-oat/15 hover:bg-brand-chocoSoft font-semibold'}">
+            <span class="text-xs block leading-tight">${cfg.label}</span>
+            <span class="text-[10px] opacity-85 block mt-0.5">${cfg.price / 1000}K</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function addCookieToBox(cookieId) {
+      if (state.currentBoxSlots.length >= state.boxSize) {
+        showToast(`Box Isi ${state.boxSize} sudah penuh! Klik "Masukkan Keranjang" atau ganti ukuran box.`);
+        return;
+      }
+      state.currentBoxSlots.push(cookieId);
+      renderBoxTray(true);
+    }
+
+    function removeCookieFromBoxSlot(index) {
+      state.currentBoxSlots.splice(index, 1);
+      renderBoxTray(false);
+    }
+
+    function clearCurrentBox() {
+      state.currentBoxSlots = [];
+      renderBoxTray(false);
+    }
+
+    function renderBoxSlotHTML(i, sizeClass, animateLast, count) {
+      const cookieId = state.currentBoxSlots[i];
+      if (cookieId) {
+        const cookie = COOKIES.find(c => c.id === cookieId);
+        const animClass = (animateLast && i === count - 1) ? 'animate-cookie-drop' : '';
+        return `
+          <button type="button" onclick="removeCookieFromBoxSlot(${i})" title="Klik untuk hapus ${cookie.name}" class="${sizeClass} aspect-square shrink-0 rounded-full bg-white p-1.5 shadow-md border-2 border-brand-choco/20 hover:scale-95 hover:border-rose-500 transition-transform relative flex items-center justify-center group ${animClass}">
+            ${getCookieSVG(cookieId, 'w-full h-full')}
+            <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold hidden group-hover:flex items-center justify-center shadow">✕</span>
+          </button>
+        `;
+      }
+      return `
+        <div class="${sizeClass} aspect-square shrink-0 rounded-full border-2 border-dashed border-brand-choco/25 bg-brand-choco/5 flex items-center justify-center text-brand-choco/30 font-serif font-bold text-xs">
+          ${i + 1}
+        </div>
+      `;
+    }
+
+    function renderBoxTray(animateLast = false) {
+      const container = document.getElementById('boxSlotsContainer');
+      const count = state.currentBoxSlots.length;
+      const max = state.boxSize;
+
+      if (max === 2) {
+        container.className = 'bg-brand-oat p-5 rounded-2xl min-h-[190px] flex items-center justify-center';
+        container.innerHTML = `
+          <div class="grid grid-cols-2 gap-5 place-items-center">
+            ${[0, 1].map(i => renderBoxSlotHTML(i, 'w-24 h-24 sm:w-28 sm:h-28', animateLast, count)).join('')}
+          </div>
+        `;
+      } else if (max === 3) {
+        container.className = 'bg-brand-oat p-4 rounded-2xl min-h-[190px] flex items-center justify-center';
+        container.innerHTML = `
+          <div class="grid grid-cols-3 gap-3.5 place-items-center">
+            ${[0, 1, 2].map(i => renderBoxSlotHTML(i, 'w-20 h-20 sm:w-24 sm:h-24', animateLast, count)).join('')}
+          </div>
+        `;
+      } else if (max === 4) {
+        container.className = 'bg-brand-oat p-4 rounded-2xl min-h-[210px] flex items-center justify-center';
+        container.innerHTML = `
+          <div class="grid grid-cols-2 gap-4 place-items-center">
+            ${[0, 1, 2, 3].map(i => renderBoxSlotHTML(i, 'w-20 h-20 sm:w-24 sm:h-24', animateLast, count)).join('')}
+          </div>
+        `;
+      } else if (max === 5) {
+        container.className = 'bg-brand-oat p-4 rounded-2xl min-h-[210px] flex flex-col items-center justify-center gap-3';
+        container.innerHTML = `
+          <div class="grid grid-cols-3 gap-3 place-items-center">
+            ${[0, 1, 2].map(i => renderBoxSlotHTML(i, 'w-16 h-16 sm:w-20 sm:h-20', animateLast, count)).join('')}
+          </div>
+          <div class="grid grid-cols-2 gap-4 place-items-center">
+            ${[3, 4].map(i => renderBoxSlotHTML(i, 'w-16 h-16 sm:w-20 sm:h-20', animateLast, count)).join('')}
+          </div>
+        `;
+      } else {
+        container.className = 'bg-brand-oat p-4 rounded-2xl min-h-[210px] flex items-center justify-center';
+        container.innerHTML = `
+          <div class="grid grid-cols-3 gap-3 place-items-center">
+            ${[0, 1, 2, 3, 4, 5].map(i => renderBoxSlotHTML(i, 'w-16 h-16 sm:w-20 sm:h-20', animateLast, count)).join('')}
+          </div>
+        `;
+      }
+
+      document.getElementById('boxProgressText').textContent = `${count} / ${max} slot terisi`;
+      document.getElementById('boxTotalPriceDisplay').textContent = formatRupiah(BOX_PRICES[max]);
+
+      const addBtn = document.getElementById('addBoxToCartBtn');
+      addBtn.disabled = count < max;
+      addBtn.textContent = count < max ? `Pilih ${max - count} Lagi` : '+ Masukkan Keranjang';
+    }
+
+    function summarizeCookieList(cookieIds) {
+      const counts = {};
+      cookieIds.forEach(id => { counts[id] = (counts[id] || 0) + 1; });
+      return Object.entries(counts)
+        .map(([id, qty]) => {
+          const c = COOKIES.find(item => item.id === id);
+          return `${c ? c.name : id} ×${qty}`;
+        })
+        .join(', ');
+    }
+
+    function addCompletedBoxToCart() {
+      if (state.currentBoxSlots.length < state.boxSize) return;
+      const boxCookies = [...state.currentBoxSlots];
+      const subtitle = summarizeCookieList(boxCookies);
+      const price = BOX_PRICES[state.boxSize];
+
+      state.cart.push({
+        id: 'box-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        type: 'box',
+        boxSize: state.boxSize,
+        title: `Box Isi ${state.boxSize} Cookies`,
+        subtitle,
+        cookies: boxCookies,
+        unitPrice: price,
+        qty: 1
+      });
+
+      state.currentBoxSlots = [];
+      renderBoxTray(false);
+      updateCartUI();
+      showToast(`Box Isi ${state.boxSize} Cookies ditambahkan ke keranjang!`);
+    }
+
+    function addSingleCookieToCart(cookieId) {
+      const cookie = COOKIES.find(c => c.id === cookieId);
+      if (!cookie) return;
+
+      const existing = state.cart.find(item => item.type === 'single' && item.cookieId === cookieId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          id: 'single-' + cookieId,
+          type: 'single',
+          cookieId: cookie.id,
+          title: `${cookie.name} (Satuan)`,
+          subtitle: '1 pc soft cookie hangat',
+          unitPrice: cookie.singlePrice,
+          qty: 1
+        });
+      }
+      updateCartUI();
+      showToast(`${cookie.name} satuan masuk keranjang!`);
+    }
+
+    function renderBuilderFlavorCards() {
+      const container = document.getElementById('builderFlavorCards');
+      container.innerHTML = COOKIES.map(cookie => `
+        <div class="bg-white rounded-3xl p-4 border border-brand-choco/12 shadow-soft hover:shadow-card transition-all flex items-center gap-4 group">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 aspect-square shrink-0 flex items-center justify-center group-hover:rotate-6 transition-transform duration-300">
+            ${getCookieSVG(cookie.id, 'w-full h-full')}
+          </div>
+          <div class="flex-1 min-w-0">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-caramel block">${cookie.tag}</span>
+            <h3 class="font-serif font-extrabold text-lg text-brand-choco truncate">${cookie.name}</h3>
+            <p class="text-xs text-brand-chocoSoft line-clamp-2 mt-0.5 mb-3">${cookie.description}</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="addCookieToBox('${cookie.id}')" class="px-3.5 py-1.5 rounded-full bg-brand-choco text-brand-oat text-xs font-bold hover:bg-brand-chocoSoft transition-colors">
+                + Masuk Box
+              </button>
+              <button type="button" onclick="addSingleCookieToCart('${cookie.id}')" class="px-3 py-1.5 rounded-full bg-brand-oat text-brand-choco text-xs font-bold hover:bg-brand-pink transition-colors">
+                Satuan (${formatRupiah(cookie.singlePrice)})
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 7. FLAVOURS SPOTLIGHT (01/07 - 07/07)
+    // ---------------------------------------------------------
+    function stepSpotlight(delta) {
+      const next = (state.spotlightIndex + delta + COOKIES.length) % COOKIES.length;
+      renderSpotlight(next);
+    }
+
+    function renderSpotlight(index) {
+      state.spotlightIndex = index;
+      const cookie = COOKIES[index];
+
+      document.getElementById('spotlightIndexBadge').textContent = String(index + 1).padStart(2, '0');
+      document.getElementById('spotlightTag').textContent = cookie.tag;
+      document.getElementById('spotlightTitle').textContent = cookie.name;
+      document.getElementById('spotlightDesc').textContent = cookie.description;
+      document.getElementById('spotlightSinglePrice').textContent = formatRupiah(cookie.singlePrice);
+      document.getElementById('spotlightArtwork').innerHTML = getCookieSVG(cookie.id, 'w-full h-full');
+
+      document.getElementById('spotlightAddBoxBtn').onclick = () => {
+        addCookieToBox(cookie.id);
+        document.getElementById('box-builder').scrollIntoView({ behavior: 'smooth' });
+      };
+      document.getElementById('spotlightAddSingleBtn').onclick = () => addSingleCookieToCart(cookie.id);
+
+      document.getElementById('spotlightDots').innerHTML = COOKIES.map((c, idx) => `
+        <button type="button" onclick="renderSpotlight(${idx})" aria-label="${c.name}"
+          class="h-2.5 rounded-full transition-all ${idx === index ? 'w-8 bg-brand-choco' : 'w-2.5 bg-brand-choco/25 hover:bg-brand-choco/50'}">
+        </button>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 8. SIGNATURE DRINKS MENU & CUSTOMIZATION MODAL
+    // ---------------------------------------------------------
+    function setDrinkCategory(cat) {
+      state.drinkCategory = cat;
+      renderDrinksGrid();
+    }
+
+    function renderDrinksGrid() {
+      const categories = ['Semua', 'Matcha', 'Coffee', 'Seasalt Series', 'Non-Coffee'];
+      document.getElementById('drinkCategoryFilters').innerHTML = categories.map(cat => {
+        const active = state.drinkCategory === cat;
+        return `
+          <button type="button" onclick="setDrinkCategory('${cat}')"
+            class="px-4 py-2 rounded-full text-xs font-bold transition-all ${active
+              ? 'bg-brand-choco text-brand-oat shadow-sm'
+              : 'bg-white text-brand-chocoSoft border border-brand-choco/15 hover:bg-brand-oat'}">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      const filtered = state.drinkCategory === 'Semua'
+        ? DRINKS
+        : DRINKS.filter(d => d.category === state.drinkCategory);
+
+      document.getElementById('drinksMenuGrid').innerHTML = filtered.map(drink => `
+        <div class="bg-brand-oat rounded-[28px] p-5 border border-brand-choco/12 shadow-soft hover:shadow-card transition-all flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white text-brand-matcha">${drink.badge}</span>
+              <span class="font-serif font-extrabold text-base text-brand-caramel">${drink.price / 1000}K</span>
+            </div>
+
+            <div class="my-3 h-36 flex items-center justify-center bg-white/75 rounded-2xl p-2.5 group-hover:scale-[1.03] transition-transform">
+              <div class="w-24 h-32 shrink-0 flex items-center justify-center">
+                ${getDrinkSVG(drink.id, 'w-full h-full')}
+              </div>
+            </div>
+
+            <h3 class="font-serif font-extrabold text-lg text-brand-choco leading-snug">${drink.name}</h3>
+            <p class="text-xs text-brand-chocoSoft mt-1 leading-relaxed">${drink.description}</p>
+          </div>
+
+          <button type="button" onclick="openDrinkModal('${drink.id}')" class="mt-4 w-full py-2.5 rounded-full bg-brand-choco text-brand-oat text-xs font-bold hover:bg-brand-chocoSoft transition-colors">
+            + Pilih &amp; Atur Es/Gula
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function openDrinkModal(drinkId) {
+      const drink = DRINKS.find(d => d.id === drinkId);
+      if (!drink) return;
+      state.drinkModal = { drinkId, ice: 'Normal Ice', sugar: 'Normal Sugar', qty: 1 };
+
+      document.getElementById('drinkModalCup').innerHTML = getDrinkSVG(drinkId, 'w-full h-full');
+      document.getElementById('drinkModalName').textContent = drink.name;
+      document.getElementById('drinkModalPrice').textContent = formatRupiah(drink.price);
+      renderDrinkModalSelections();
+
+      const modal = document.getElementById('drinkModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDrinkModal() {
+      const modal = document.getElementById('drinkModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setDrinkOption(type, value) {
+      state.drinkModal[type] = value;
+      renderDrinkModalSelections();
+    }
+
+    function changeDrinkModalQty(delta) {
+      state.drinkModal.qty = Math.max(1, state.drinkModal.qty + delta);
+      renderDrinkModalSelections();
+    }
+
+    function renderDrinkModalSelections() {
+      const drink = DRINKS.find(d => d.id === state.drinkModal.drinkId);
+      if (!drink) return;
+
+      const iceLevels = ['Normal Ice', 'Less Ice', 'No Ice'];
+      const sugarLevels = ['Normal Sugar', 'Less Sugar', 'Extra Sweet'];
+
+      document.getElementById('drinkIceOptions').innerHTML = iceLevels.map(opt => `
+        <button type="button" onclick="setDrinkOption('ice', '${opt}')"
+          class="py-2 px-2 rounded-xl text-xs font-bold border transition-all ${state.drinkModal.ice === opt
+            ? 'bg-brand-choco text-brand-pink border-brand-choco'
+            : 'bg-white text-brand-choco border-brand-choco/15'}">
+          ${opt}
+        </button>
+      `).join('');
+
+      document.getElementById('drinkSugarOptions').innerHTML = sugarLevels.map(opt => `
+        <button type="button" onclick="setDrinkOption('sugar', '${opt}')"
+          class="py-2 px-2 rounded-xl text-xs font-bold border transition-all ${state.drinkModal.sugar === opt
+            ? 'bg-brand-choco text-brand-pink border-brand-choco'
+            : 'bg-white text-brand-choco border-brand-choco/15'}">
+          ${opt}
+        </button>
+      `).join('');
+
+      document.getElementById('drinkModalQty').textContent = state.drinkModal.qty;
+      document.getElementById('drinkModalSubtotal').textContent = formatRupiah(drink.price * state.drinkModal.qty);
+    }
+
+    function confirmAddDrinkToCart() {
+      const drink = DRINKS.find(d => d.id === state.drinkModal.drinkId);
+      if (!drink) return;
+
+      const subtitle = `${state.drinkModal.ice}, ${state.drinkModal.sugar}`;
+      const existing = state.cart.find(item => item.type === 'drink' && item.drinkId === drink.id && item.subtitle === subtitle);
+
+      if (existing) {
+        existing.qty += state.drinkModal.qty;
+      } else {
+        state.cart.push({
+          id: 'drink-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          type: 'drink',
+          drinkId: drink.id,
+          title: drink.name,
+          subtitle,
+          unitPrice: drink.price,
+          qty: state.drinkModal.qty
+        });
+      }
+
+      closeDrinkModal();
+      updateCartUI();
+      showToast(`${drink.name} masuk keranjang!`);
+    }
+
+    // ---------------------------------------------------------
+    // 9. CART DRAWER & QUANTITY CONTROLS
+    // ---------------------------------------------------------
+    function openCartDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function closeCartDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function updateCartItemQty(index, delta) {
+      const item = state.cart[index];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function getCartTotals() {
+      let count = 0;
+      let subtotal = 0;
+      state.cart.forEach(item => {
+        count += item.qty;
+        subtotal += item.unitPrice * item.qty;
+      });
+      return { count, subtotal };
+    }
+
+    function updateCartUI() {
+      const { count, subtotal } = getCartTotals();
+      document.getElementById('navCartBadge').textContent = count;
+      document.getElementById('cartSubtotalDisplay').textContent = formatRupiah(subtotal);
+      document.getElementById('cartCheckoutBtn').disabled = state.cart.length === 0;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <span class="text-4xl block">🍪</span>
+            <p class="font-serif font-bold text-lg text-brand-choco">Keranjang masih kosong</p>
+            <p class="text-xs text-brand-chocoSoft">Pilih paket Box Cookies atau minuman favoritmu dulu yuk!</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.cart.map((item, idx) => `
+        <div class="bg-white p-4 rounded-2xl border border-brand-choco/12 flex items-start justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <h4 class="font-serif font-extrabold text-sm text-brand-choco">${item.title}</h4>
+            <p class="text-xs text-brand-chocoSoft mt-0.5 leading-relaxed">${item.subtitle}</p>
+            <span class="text-xs font-extrabold text-brand-caramel block mt-1.5">${formatRupiah(item.unitPrice * item.qty)}</span>
+          </div>
+          <div class="flex items-center gap-2 bg-brand-oat px-2.5 py-1 rounded-full shrink-0">
+            <button type="button" onclick="updateCartItemQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-white text-brand-choco font-extrabold text-xs">−</button>
+            <span class="text-xs font-extrabold w-4 text-center">${item.qty}</span>
+            <button type="button" onclick="updateCartItemQty(${idx}, 1)" class="w-6 h-6 rounded-full bg-white text-brand-choco font-extrabold text-xs">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 10. 3-STEP CHECKOUT & WHATSAPP RECEIPT BUILDER
+    // ---------------------------------------------------------
+    function openCheckoutModal() {
+      if (state.cart.length === 0) return;
+      closeCartDrawer();
+      renderCheckoutStep1();
+      renderCheckoutStep2Options();
+      goToCheckoutStep(1);
+
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function goToCheckoutStep(step) {
+      ['checkoutStep1', 'checkoutStep2', 'checkoutStep3', 'checkoutStepSuccess'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      [1, 2, 3].forEach(num => {
+        const el = document.getElementById(`checkoutStepIndicator${num}`);
+        if (step === num) {
+          el.className = 'px-3 py-1 rounded-full bg-brand-choco text-brand-pink';
+        } else {
+          el.className = 'px-3 py-1 rounded-full bg-brand-oat text-brand-chocoSoft';
+        }
+      });
+
+      if (step === 1) document.getElementById('checkoutStep1').classList.remove('hidden');
+      if (step === 2) document.getElementById('checkoutStep2').classList.remove('hidden');
+      if (step === 3) document.getElementById('checkoutStep3').classList.remove('hidden');
+      if (step === 'success') document.getElementById('checkoutStepSuccess').classList.remove('hidden');
+    }
+
+    function renderCheckoutStep1() {
+      const { subtotal } = getCartTotals();
+      document.getElementById('checkoutStep1Total').textContent = formatRupiah(subtotal);
+      document.getElementById('checkoutStep1Summary').innerHTML = state.cart.map(item => `
+        <div class="bg-white p-3.5 rounded-2xl border border-brand-choco/10 flex items-start justify-between gap-3">
+          <div>
+            <span class="font-bold text-xs text-brand-choco block">${item.title} ×${item.qty}</span>
+            <span class="text-[11px] text-brand-chocoSoft block mt-0.5">${item.subtitle}</span>
+          </div>
+          <span class="font-extrabold text-xs text-brand-choco shrink-0">${formatRupiah(item.unitPrice * item.qty)}</span>
+        </div>
+      `).join('');
+    }
+
+    function setCheckoutChoice(field, value) {
+      state.checkout[field] = value;
+      renderCheckoutStep2Options();
+    }
+
+    function renderCheckoutStep2Options() {
+      const methods = ['Ambil Sendiri', 'Delivery'];
+      const payments = ['QRIS', 'Transfer Bank', 'COD'];
+
+      document.getElementById('deliveryMethodOptions').innerHTML = methods.map(m => `
+        <button type="button" onclick="setCheckoutChoice('method', '${m}')"
+          class="py-2.5 px-3 rounded-2xl text-xs font-bold border transition-all ${state.checkout.method === m
+            ? 'bg-brand-choco text-brand-pink border-brand-choco'
+            : 'bg-white text-brand-choco border-brand-choco/15'}">
+          ${m}
+        </button>
+      `).join('');
+
+      document.getElementById('paymentMethodOptions').innerHTML = payments.map(p => `
+        <button type="button" onclick="setCheckoutChoice('payment', '${p}')"
+          class="py-2.5 px-2 rounded-2xl text-xs font-bold border transition-all ${state.checkout.payment === p
+            ? 'bg-brand-choco text-brand-pink border-brand-choco'
+            : 'bg-white text-brand-choco border-brand-choco/15'}">
+          ${p}
+        </button>
+      `).join('');
+
+      const addrLabel = document.getElementById('custAddressLabel');
+      const addrInput = document.getElementById('custAddressNoteInput');
+      if (state.checkout.method === 'Delivery') {
+        addrLabel.textContent = 'Alamat Lengkap Pengiriman *';
+        addrInput.placeholder = 'Contoh: Jl. Merpati No. 12, Patokan depan taman';
+      } else {
+        addrLabel.textContent = 'Catatan Tambahan (Opsional)';
+        addrInput.placeholder = 'Contoh: Kasih gift card ya kak';
+      }
+    }
+
+    function buildFormattedWhatsAppReceipt(orderCode) {
+      const name = document.getElementById('custNameInput').value.trim();
+      const contact = normalizePhoneID(document.getElementById('custContactInput').value.trim());
+      const note = document.getElementById('custAddressNoteInput').value.trim();
+      const { subtotal } = getCartTotals();
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+      const itemLines = state.cart.map((item, idx) => {
+        const lineTotal = formatRupiah(item.unitPrice * item.qty);
+        return [
+          `${idx + 1}. *${item.title}* (×${item.qty})`,
+          `   ↳ _${item.subtitle}_`,
+          `   • Subtotal: ${lineTotal}`
+        ].join('\n');
+      }).join('\n\n');
+
+      const noteLabel = state.checkout.method === 'Delivery' ? '📍 *Alamat Kirim:*' : '📝 *Catatan:*';
+
+      return [
+        `Halo *Dhakoos’s Sweet*! 🍪🥤`,
+        `Saya ingin konfirmasi pesanan berikut:`,
+        `┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈`,
+        `🧾 *Kode Order:* ${orderCode}`,
+        `⏰ *Waktu:* ${timeStr} WIB`,
+        `👤 *Nama Pemesan:* ${name}`,
+        `📱 *No. WA Pembeli:* ${contact}`,
+        `🚚 *Metode:* ${state.checkout.method}`,
+        `💳 *Pembayaran:* ${state.checkout.payment}`,
+        `${noteLabel} ${note || '-'}`,
+        `┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈`,
+        `📦 *Detail Pesanan:*`,
+        itemLines,
+        `┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈`,
+        `💰 *TOTAL PEMBAYARAN: ${formatRupiah(subtotal)}*`,
+        ``,
+        `Mohon konfirmasi ketersediaan & estimasi siapnya ya kak.`,
+        `Terima kasih *Dhakoos’s Sweet*! ✨🌷`
+      ].join('\n');
+    }
+
+    function validateAndGoStep3() {
+      const nameInput = document.getElementById('custNameInput');
+      const contactInput = document.getElementById('custContactInput');
+      const addrInput = document.getElementById('custAddressNoteInput');
+
+      const name = nameInput.value.trim();
+      const contact = contactInput.value.trim();
+      const addr = addrInput.value.trim();
+
+      [nameInput, contactInput, addrInput].forEach(el => el.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200'));
+
+      if (!name) {
+        nameInput.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+        nameInput.focus();
+        showToast('Mohon isi Nama Pemesan terlebih dahulu.');
+        return;
+      }
+
+      if (!contact) {
+        contactInput.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+        contactInput.focus();
+        showToast('Mohon isi Nomor WhatsApp pembeli.');
+        return;
+      }
+
+      if (state.checkout.method === 'Delivery' && !addr) {
+        addrInput.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+        addrInput.focus();
+        showToast('Mohon isi Alamat Lengkap pengiriman untuk Delivery.');
+        return;
+      }
+
+      const previewCode = `#DHK-${state.orderCounter}`;
+      const receiptText = buildFormattedWhatsAppReceipt(previewCode);
+      state.lastWaText = receiptText;
+      state.lastWaUrl = `https://wa.me/${OFFICIAL_WA_NUMBER}?text=${encodeURIComponent(receiptText)}`;
+
+      document.getElementById('waReceiptPreviewBox').textContent = receiptText;
+      goToCheckoutStep(3);
+    }
+
+    function confirmAndSendToWhatsApp() {
+      if (state.cart.length === 0) return;
+
+      const orderCode = `#DHK-${state.orderCounter}`;
+      state.orderCounter += 1;
+
+      const { subtotal } = getCartTotals();
+      const receiptText = buildFormattedWhatsAppReceipt(orderCode);
+      const waUrl = `https://wa.me/${OFFICIAL_WA_NUMBER}?text=${encodeURIComponent(receiptText)}`;
+      state.lastWaText = receiptText;
+      state.lastWaUrl = waUrl;
+
+      const fallbackLink = document.getElementById('directWaFallbackLink');
+      if (fallbackLink) fallbackLink.href = waUrl;
+
+      const name = document.getElementById('custNameInput').value.trim();
+      const contact = normalizePhoneID(document.getElementById('custContactInput').value.trim());
+      const note = document.getElementById('custAddressNoteInput').value.trim();
+
+      const itemSummaryText = state.cart.map((item, idx) =>
+        `${idx + 1}. ${item.title} (x${item.qty}) [${item.subtitle}] = ${formatRupiah(item.unitPrice * item.qty)}`
+      ).join(' | ');
+
+      const kitchenItems = [];
+      state.cart.forEach(item => {
+        for (let q = 0; q < item.qty; q++) {
+          if (item.type === 'box') {
+            kitchenItems.push({ type: 'box', title: item.title, cookies: [...item.cookies] });
+          } else if (item.type === 'single') {
+            kitchenItems.push({ type: 'single', title: item.title, cookies: [item.cookieId] });
+          } else {
+            kitchenItems.push({ type: 'drink', title: `${item.title} (${item.subtitle})`, drinkId: item.drinkId, qty: 1 });
+          }
+        }
+      });
+
+      state.kitchenOrders.unshift({
+        code: orderCode,
+        customer: name,
+        contact: contact,
+        method: state.checkout.method,
+        payment: state.checkout.payment,
+        note: note || '-',
+        status: 'new',
+        timeAgo: 'Baru saja',
+        items: kitchenItems
+      });
+
+      // Kirim notifikasi email otomatis ke owner di latar belakang
+      sendOrderEmailNotification({
+        orderCode,
+        customer: name,
+        contact,
+        method: state.checkout.method,
+        payment: state.checkout.payment,
+        note: note || '-',
+        itemsSummary: itemSummaryText,
+        totalFormatted: formatRupiah(subtotal)
+      }, false);
+
+      state.cart = [];
+      updateCartUI();
+      renderKitchenBoard();
+
+      document.getElementById('generatedOrderCode').textContent = orderCode;
+      goToCheckoutStep('success');
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // ---------------------------------------------------------
+    // 10B. AUTOMATIC BACKGROUND EMAIL NOTIFICATION (FORMSUBMIT)
+    // ---------------------------------------------------------
+    async function sendOrderEmailNotification(orderData, isTest = false) {
+      const statusBadge = document.getElementById('emailNotifyStatusBadge');
+      const testStatusEl = document.getElementById('kitchenEmailTestStatus');
+
+      if (!isTest && statusBadge) {
+        statusBadge.className = 'mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold';
+        statusBadge.innerHTML = '<span>⏳ Mengirim notifikasi email otomatis...</span>';
+      }
+      if (isTest && testStatusEl) {
+        testStatusEl.textContent = 'Mengirim email tes...';
+      }
+
+      const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(OWNER_NOTIFY_EMAIL)}`;
+      const nowStr = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+
+      const payload = {
+        _subject: isTest
+          ? `✅ [TES AKTIVASI] Notifikasi Email Dhakoos’s Sweet Siap!`
+          : `🍪 Order Baru ${orderData.orderCode} — ${orderData.customer} (${orderData.totalFormatted})`,
+        _template: 'table',
+        _captcha: 'false',
+        Kode_Order: orderData.orderCode,
+        Waktu_Masuk: `${nowStr} WIB`,
+        Nama_Pemesan: orderData.customer,
+        No_WA_Pembeli: orderData.contact,
+        Metode_Pengambilan: orderData.method,
+        Metode_Pembayaran: orderData.payment,
+        Alamat_atau_Catatan: orderData.note,
+        Rincian_Pesanan: orderData.itemsSummary,
+        Total_Pembayaran: orderData.totalFormatted
+      };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          keepalive: true,
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          if (!isTest && statusBadge) {
+            statusBadge.className = 'mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-bold';
+            statusBadge.innerHTML = `<span>✅ Notifikasi Email terkirim ke ${OWNER_NOTIFY_EMAIL}</span>`;
+          }
+          if (isTest && testStatusEl) {
+            testStatusEl.textContent = 'Terkirim! Cek Inbox/Spam Gmail';
+            showToast(`Email tes terkirim ke ${OWNER_NOTIFY_EMAIL}! Cek Gmail untuk klik Activate.`);
+          }
+        } else {
+          throw new Error(data.message || 'Gagal mengirim email');
+        }
+      } catch (err) {
+        if (!isTest && statusBadge) {
+          statusBadge.className = 'mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-oat border border-brand-choco/20 text-brand-choco text-xs font-bold';
+          statusBadge.innerHTML = '<span>ℹ️ Lanjutkan konfirmasi lewat tombol WhatsApp di bawah</span>';
+        }
+        if (isTest && testStatusEl) {
+          testStatusEl.textContent = 'Coba lagi saat online';
+          showToast('Gagal mengirim email tes. Pastikan koneksi internet aktif.');
+        }
+      }
+    }
+
+    function triggerTestEmailNotification() {
+      sendOrderEmailNotification({
+        orderCode: '#DHK-TEST',
+        customer: 'Tes Notifikasi Owner',
+        contact: '0889-8725-9634',
+        method: 'Ambil Sendiri',
+        payment: 'QRIS',
+        note: 'Ini adalah email percobaan untuk aktivasi notifikasi otomatis Dhakoos’s Sweet.',
+        itemsSummary: '1. Box Isi 4 Cookies (x1) [Classic Chocolate x2, Biscoff x2] = Rp 30.000',
+        totalFormatted: 'Rp 30.000'
+      }, true);
+    }
+
+    function copyCurrentReceiptText() {
+      if (!state.lastWaText) return;
+      const tempArea = document.createElement('textarea');
+      tempArea.value = state.lastWaText;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Format pesanan berhasil disalin!');
+      } catch (e) {
+        showToast('Gagal menyalin otomatis, silakan salin dari kotak pratinjau.');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function viewOrderOnKitchenBoard() {
+      closeCheckoutModal();
+      switchMainView('kitchen');
+    }
+
+    // ---------------------------------------------------------
+    // 11. VIEW SWITCHING & LIVE KITCHEN BOARD
+    // ---------------------------------------------------------
+    function toggleKitchenBoard() {
+      const kitchenView = document.getElementById('kitchenBoardView');
+      const isHidden = kitchenView.classList.contains('hidden');
+      switchMainView(isHidden ? 'kitchen' : 'store');
+    }
+
+    function switchMainView(viewName) {
+      const overlay = document.getElementById('pageTransition');
+      overlay.style.opacity = '1';
+
+      setTimeout(() => {
+        const storeView = document.getElementById('storefrontView');
+        const kitchenView = document.getElementById('kitchenBoardView');
+        const navLinks = document.getElementById('storeNavLinks');
+        const toggleLabel = document.getElementById('kitchenToggleLabel');
+
+        if (viewName === 'kitchen') {
+          storeView.classList.add('hidden');
+          kitchenView.classList.remove('hidden');
+          if (navLinks) navLinks.classList.add('invisible');
+          if (toggleLabel) toggleLabel.textContent = 'Kembali ke Toko';
+          renderKitchenBoard();
+        } else {
+          kitchenView.classList.add('hidden');
+          storeView.classList.remove('hidden');
+          if (navLinks) navLinks.classList.remove('invisible');
+          if (toggleLabel) toggleLabel.textContent = 'Kitchen Board';
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        overlay.style.opacity = '0';
+      }, 220);
+    }
+
+    function advanceOrderStatus(orderCode) {
+      const order = state.kitchenOrders.find(o => o.code === orderCode);
+      if (!order) return;
+      if (order.status === 'new') order.status = 'baking';
+      else if (order.status === 'baking') order.status = 'ready';
+      else state.kitchenOrders = state.kitchenOrders.filter(o => o.code !== orderCode);
+      renderKitchenBoard();
+    }
+
+    function simulateKitchenOrder() {
+      const sampleNames = ['Alya Rahma', 'Raka Wijaya', 'Salsa Putri', 'Bima Pratama', 'Keisha'];
+      const name = sampleNames[Math.floor(Math.random() * sampleNames.length)];
+      const code = `#DHK-${state.orderCounter++}`;
+      const randomCookies = Array.from({ length: 4 }, () => COOKIES[Math.floor(Math.random() * COOKIES.length)].id);
+      const randomDrink = DRINKS[Math.floor(Math.random() * DRINKS.length)];
+
+      state.kitchenOrders.unshift({
+        code,
+        customer: name,
+        contact: '0812-7700-8899',
+        method: Math.random() > 0.5 ? 'Ambil Sendiri' : 'Delivery',
+        payment: 'QRIS',
+        note: 'Simulasi order baru',
+        status: 'new',
+        timeAgo: 'Baru saja',
+        items: [
+          { type: 'box', title: 'Box Isi 4 Cookies', cookies: randomCookies },
+          { type: 'drink', title: `${randomDrink.name} (Normal Ice, Normal Sugar)`, drinkId: randomDrink.id, qty: 1 }
+        ]
+      });
+
+      renderKitchenBoard();
+      showToast(`Order simulasi ${code} (${name}) masuk!`);
+    }
+
+    function renderKitchenBoard() {
+      const cols = { new: [], baking: [], ready: [] };
+      const cookieCounts = {};
+      const drinkCounts = {};
+      COOKIES.forEach(c => { cookieCounts[c.id] = 0; });
+      DRINKS.forEach(d => { drinkCounts[d.id] = 0; });
+
+      let totalCookies = 0;
+      let totalDrinks = 0;
+
+      state.kitchenOrders.forEach(order => {
+        if (cols[order.status]) cols[order.status].push(order);
+        order.items.forEach(item => {
+          if (item.cookies) {
+            item.cookies.forEach(cid => {
+              cookieCounts[cid] = (cookieCounts[cid] || 0) + 1;
+              totalCookies += 1;
+            });
+          }
+          if (item.drinkId) {
+            const q = item.qty || 1;
+            drinkCounts[item.drinkId] = (drinkCounts[item.drinkId] || 0) + q;
+            totalDrinks += q;
+          }
+        });
+      });
+
+      document.getElementById('kbActiveCount').textContent = state.kitchenOrders.length;
+      document.getElementById('kbCookieTotal').textContent = totalCookies;
+      document.getElementById('kbDrinkTotal').textContent = totalDrinks;
+
+      ['new', 'baking', 'ready'].forEach(statusKey => {
+        const list = cols[statusKey];
+        document.getElementById(`colCount-${statusKey}`).textContent = list.length;
+        const container = document.getElementById(`kitchenCol-${statusKey}`);
+
+        if (list.length === 0) {
+          container.innerHTML = `<p class="text-xs text-brand-chocoSoft/60 text-center py-10 italic">Belum ada pesanan di tahap ini</p>`;
+          return;
+        }
+
+        const nextBtnLabel = statusKey === 'new' ? 'Mulai Panggang →' : statusKey === 'baking' ? 'Tandai Siap ✓' : 'Selesai & Serahkan';
+
+        container.innerHTML = list.map(order => `
+          <div class="rounded-2xl bg-brand-blush p-4 border border-brand-choco/12 shadow-xs">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono font-extrabold text-xs px-2 py-0.5 rounded-full bg-brand-choco text-brand-pink">${order.code}</span>
+              <span class="text-[11px] font-semibold text-brand-chocoSoft">${order.timeAgo}</span>
+            </div>
+            <h4 class="font-serif font-extrabold text-base text-brand-choco">${order.customer}</h4>
+            <p class="text-[11px] font-bold text-brand-caramel mb-2">${order.method} • ${order.payment}</p>
+
+            <div class="space-y-1.5 mb-3">
+              ${order.items.map(it => {
+                if (it.cookies) {
+                  const icons = it.cookies.map(cid => `<span class="w-6 h-6 aspect-square inline-flex items-center justify-center shrink-0">${getCookieSVG(cid, 'w-full h-full')}</span>`).join('');
+                  return `
+                    <div class="bg-white p-2 rounded-xl border border-brand-choco/10">
+                      <span class="text-[11px] font-bold text-brand-choco block mb-1">${it.title}</span>
+                      <div class="flex flex-wrap gap-1">${icons}</div>
+                    </div>
+                  `;
+                }
+                return `
+                  <div class="bg-white px-2.5 py-1.5 rounded-xl border border-brand-choco/10 text-[11px] font-bold text-emerald-900">
+                    🥤 ${it.title} ×${it.qty || 1}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${order.note && order.note !== '-' ? `<p class="text-[11px] italic text-brand-chocoSoft mb-3">“${order.note}”</p>` : ''}
+
+            <button type="button" onclick="advanceOrderStatus('${order.code}')" class="w-full py-2.5 rounded-full bg-brand-choco text-brand-oat text-xs font-bold hover:bg-brand-chocoSoft transition-colors">
+              ${nextBtnLabel}
+            </button>
+          </div>
+        `).join('');
+      });
+
+      document.getElementById('bakeCounterCookies').innerHTML = COOKIES.map(c => `
+        <div class="flex items-center justify-between bg-brand-chocoSoft/60 px-3 py-1.5 rounded-xl">
+          <span class="truncate pr-2">${c.name}</span>
+          <span class="font-extrabold text-brand-pink">${cookieCounts[c.id] || 0} pcs</span>
+        </div>
+      `).join('');
+
+      document.getElementById('bakeCounterDrinks').innerHTML = DRINKS.map(d => `
+        <div class="flex items-center justify-between bg-brand-chocoSoft/60 px-3 py-1.5 rounded-xl">
+          <span class="truncate pr-2">${d.name}</span>
+          <span class="font-extrabold text-brand-pink">${drinkCounts[d.id] || 0} cup</span>
+        </div>
+      `).join('');
+    }
+
+    function copyKitchenSummaryWA() {
+      const lines = ['*REKAP DAPUR DHAKOOS’S SWEET*', '', `Total Order Aktif: ${state.kitchenOrders.length}`];
+      const text = lines.join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Rekap dapur disalin!');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // ---------------------------------------------------------
+    // 12. HERO SHOWCASE & INITIALIZATION
+    // ---------------------------------------------------------
+    function renderHeroShowcase() {
+      const heroGrid = document.getElementById('heroBoxPreviewGrid');
+      if (heroGrid) {
+        const previewIds = ['classic-chocolate', 'red-velvet', 'biscoff', 'toasted-marshmallow'];
+        heroGrid.innerHTML = previewIds.map(id => `
+          <div class="w-20 h-20 sm:w-24 sm:h-24 aspect-square shrink-0 rounded-full bg-white p-1.5 shadow-sm border border-brand-choco/15 flex items-center justify-center">
+            ${getCookieSVG(id, 'w-full h-full')}
+          </div>
+        `).join('');
+      }
+
+      const heroDrink = document.getElementById('heroDrinkBadge');
+      if (heroDrink) {
+        heroDrink.innerHTML = getDrinkSVG('matcha-seasalt-latte', 'w-full h-full');
+      }
+    }
+
+    function init() {
+      const emailDisplay = document.getElementById('displayOwnerEmail');
+      if (emailDisplay) emailDisplay.textContent = OWNER_NOTIFY_EMAIL;
+      renderHeroShowcase();
+      setBoxSize(6);
+      renderBuilderFlavorCards();
+      renderSpotlight(0);
+      renderDrinksGrid();
+      renderCheckoutStep2Options();
+      updateCartUI();
+      renderKitchenBoard();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

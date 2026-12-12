@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dhakoos’s Sweet — Chunky Gooey Cookies &amp; Fresh Drinks</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -432,6 +433,9 @@
           <a href="https://wa.me/6288987259634?text=Halo%20Dhakoos%E2%80%99s%20Sweet!%20Saya%20ingin%20order%20cookies%20%26%20minuman%20%F0%9F%8D%AA%F0%9F%A5%A4" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-full bg-white text-brand-choco font-bold text-sm border border-brand-choco/20 hover:bg-brand-oat transition-all">
             WhatsApp 0889-8725-9634 ↗
           </a>
+          <button type="button" onclick="openQrModal()" class="px-7 py-3.5 rounded-full bg-brand-oat text-brand-choco font-bold text-sm border border-brand-choco/20 hover:bg-white transition-all flex items-center gap-2">
+            <span>📱 QR Code Toko</span>
+          </button>
         </div>
 
         <div class="pt-10 mt-10 border-t border-brand-choco/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-bold text-brand-chocoSoft">
@@ -453,6 +457,9 @@
           <h2 class="font-serif font-extrabold text-2xl sm:text-3xl text-brand-choco mt-1">Antrean Dapur Dhakoos’s Sweet</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="openQrModal()" class="px-4 py-2.5 rounded-full bg-brand-oat border border-brand-choco/15 text-brand-choco text-xs font-extrabold hover:bg-brand-pinkLight transition-colors">
+            📱 QR Code Toko
+          </button>
           <button type="button" onclick="triggerTestEmailNotification()" class="px-4 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 transition-colors">
             📧 Tes Notif Email
           </button>
@@ -730,6 +737,54 @@
   </div>
 
   <!-- ========================================================= -->
+  <!-- QR CODE TOKO MODAL (SIAP SCAN & CETAK STIKER)             -->
+  <!-- ========================================================= -->
+  <div id="qrCodeModal" class="fixed inset-0 z-50 hidden bg-brand-choco/65 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-brand-blush w-full max-w-md rounded-[32px] p-6 sm:p-7 border-2 border-brand-choco/15 shadow-2xl space-y-5 my-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand-caramel block">Scan untuk Order</span>
+          <h3 class="font-serif font-extrabold text-2xl text-brand-choco">QR Code Dhakoos’s Sweet</h3>
+        </div>
+        <button type="button" onclick="closeQrModal()" class="w-9 h-9 rounded-full bg-brand-oat text-brand-choco font-bold hover:bg-brand-pink">✕</button>
+      </div>
+
+      <!-- Printable QR Card Preview -->
+      <div class="bg-brand-pink rounded-3xl p-5 border-2 border-brand-choco text-center shadow-soft space-y-3">
+        <div>
+          <span class="font-serif font-extrabold text-xl text-brand-choco block leading-none">dhakoos’s sweet</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand-chocoSoft block mt-1">Scan Menu &amp; Rakit Box Cookies</span>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-brand-choco/15 inline-flex items-center justify-center mx-auto shadow-xs">
+          <div id="qrCodeCanvasBox" class="w-48 h-48 flex items-center justify-center"></div>
+        </div>
+
+        <p id="qrUrlCaption" class="text-[11px] font-bold text-brand-choco break-all px-2">
+          https://fatmawahidatun.github.io/dhakoo-s-sweet/
+        </p>
+      </div>
+
+      <!-- Editable Link Input -->
+      <div>
+        <label for="qrCustomUrlInput" class="text-xs font-bold text-brand-chocoSoft block mb-1">Link Website Toko</label>
+        <div class="flex gap-2">
+          <input id="qrCustomUrlInput" type="url" oninput="renderStoreQrCode(this.value)" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white border border-brand-choco/20 text-xs font-semibold text-brand-choco focus:outline-none focus:border-brand-choco" />
+          <button type="button" onclick="copyStoreLink()" class="px-3.5 py-2.5 rounded-2xl bg-brand-oat border border-brand-choco/15 text-brand-choco text-xs font-extrabold hover:bg-brand-pink transition-colors shrink-0">
+            Salin Link
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <button type="button" onclick="downloadBrandedQrPng()" class="flex-1 py-3.5 px-4 rounded-full bg-brand-choco text-brand-oat font-extrabold text-xs sm:text-sm hover:bg-brand-chocoSoft transition-all flex items-center justify-center gap-2 shadow-md">
+          <span>⬇️ Unduh Gambar QR (PNG)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
   <!-- JAVASCRIPT APPLICATION LOGIC & CUSTOM SVG ARTWORK         -->
   <!-- ========================================================= -->
   <script>
@@ -739,6 +794,7 @@
     const OFFICIAL_WA_NUMBER = '6288987259634';
     // Ganti alamat email di bawah ini jika ingin notifikasi masuk ke email lain
     const OWNER_NOTIFY_EMAIL = 'fatmasemesteryaa@gmail.com';
+    const DEFAULT_STORE_URL = 'https://fatmawahidatun.github.io/dhakoo-s-sweet/';
 
     const COOKIES = [
       {
@@ -2120,6 +2176,146 @@
       if (heroDrink) {
         heroDrink.innerHTML = getDrinkSVG('matcha-seasalt-latte', 'w-full h-full');
       }
+    }
+
+    // ---------------------------------------------------------
+    // 13. QR CODE GENERATOR & DOWNLOADABLE BRANDED STICKER CARD
+    // ---------------------------------------------------------
+    function getActiveStoreUrl() {
+      const currentHref = window.location.href || '';
+      if (currentHref.startsWith('http') && !currentHref.includes('localhost') && !currentHref.includes('127.0.0.1') && !currentHref.includes('googleusercontent')) {
+        return currentHref.split('#')[0];
+      }
+      return DEFAULT_STORE_URL;
+    }
+
+    function openQrModal() {
+      const modal = document.getElementById('qrCodeModal');
+      const input = document.getElementById('qrCustomUrlInput');
+      const targetUrl = input.value.trim() || getActiveStoreUrl();
+      input.value = targetUrl;
+      renderStoreQrCode(targetUrl);
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById('qrCodeModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderStoreQrCode(urlText) {
+      const cleanUrl = (urlText || '').trim() || DEFAULT_STORE_URL;
+      const box = document.getElementById('qrCodeCanvasBox');
+      const caption = document.getElementById('qrUrlCaption');
+      if (!box) return;
+
+      if (caption) caption.textContent = cleanUrl;
+      box.innerHTML = '';
+
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(box, {
+          text: cleanUrl,
+          width: 184,
+          height: 184,
+          colorDark: '#3D1D14',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        box.innerHTML = '<span class="text-xs text-brand-chocoSoft font-bold text-center">QR Code sedang dimuat...</span>';
+      }
+    }
+
+    function copyStoreLink() {
+      const input = document.getElementById('qrCustomUrlInput');
+      const urlToCopy = (input && input.value.trim()) || DEFAULT_STORE_URL;
+      const ta = document.createElement('textarea');
+      ta.value = urlToCopy;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Link website berhasil disalin!');
+      } catch (e) {
+        showToast('Silakan salin link dari kolom teks.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadBrandedQrPng() {
+      const box = document.getElementById('qrCodeCanvasBox');
+      const qrCanvas = box ? box.querySelector('canvas') : null;
+      const qrImg = box ? box.querySelector('img') : null;
+      const storeUrl = (document.getElementById('qrCustomUrlInput').value || DEFAULT_STORE_URL).trim();
+
+      if (!qrCanvas && !qrImg) {
+        showToast('QR Code belum siap, silakan buka ulang modal QR.');
+        return;
+      }
+
+      const card = document.createElement('canvas');
+      card.width = 600;
+      card.height = 760;
+      const ctx = card.getContext('2d');
+
+      // Pink outer background
+      ctx.fillStyle = '#F6C8D8';
+      ctx.fillRect(0, 0, card.width, card.height);
+
+      // Inner cream card
+      ctx.fillStyle = '#FDF6F8';
+      ctx.strokeStyle = '#3D1D14';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.roundRect(32, 32, 536, 696, 36);
+      ctx.fill();
+      ctx.stroke();
+
+      // Brand header
+      ctx.fillStyle = '#3D1D14';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 42px Georgia, serif';
+      ctx.fillText('dhakoos’s sweet', 300, 112);
+
+      ctx.fillStyle = '#C87D42';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('SCAN UNTUK PESAN COOKIES & MINUMAN', 300, 148);
+
+      // White QR frame
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#3D1D14';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(120, 180, 360, 360, 28);
+      ctx.fill();
+      ctx.stroke();
+
+      // Draw QR code inside frame
+      const sourceEl = qrCanvas || qrImg;
+      ctx.drawImage(sourceEl, 148, 208, 304, 304);
+
+      // Footer info
+      ctx.fillStyle = '#3D1D14';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('WhatsApp Order: 0889-8725-9634', 300, 605);
+
+      ctx.fillStyle = '#5A3226';
+      ctx.font = '600 17px sans-serif';
+      const displayUrl = storeUrl.replace(/^https?:\/\//, '');
+      ctx.fillText(displayUrl, 300, 642);
+
+      ctx.fillStyle = '#C87D42';
+      ctx.font = 'italic 18px Georgia, serif';
+      ctx.fillText('Chunky, gooey, homemade. ✨', 300, 686);
+
+      const link = document.createElement('a');
+      link.download = 'QR-Dhakoos-Sweet.png';
+      link.href = card.toDataURL('image/png');
+      link.click();
+      showToast('Gambar QR-Dhakoos-Sweet.png berhasil diunduh!');
     }
 
     function init() {
